@@ -5,13 +5,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; form-action 'self' https://formsubmit.co https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas Crest LLC — Insurance Services on the Records Side of Risk</title>
-<meta name="description" content="Insurance services on the records side of risk — premium audits, field inspections, and subcontractor certificate compliance. Onsite and remote. Based in Florida.">
+<title>Atlas Crest LLC — Carrier Inspections &amp; Premium Audits | Southwest Florida</title>
+<meta name="description" content="Commercial loss control inspections, property COPE surveys, and workers' compensation &amp; general liability premium audits for carriers and MGAs. Based in Southwest Florida — onsite and remote, with one point of contact for every file.">
 <link rel="canonical" href="https://atlascrestllc.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atlas Crest LLC">
-<meta property="og:title" content="Atlas Crest LLC — Insurance Services on the Records Side of Risk">
-<meta property="og:description" content="Premium audits, property inspections, loss control, and subcontractor compliance. Onsite and remote. Based in Florida.">
+<meta property="og:title" content="Atlas Crest LLC — Carrier Inspections &amp; Premium Audits">
+<meta property="og:description" content="Commercial underwriting inspections, loss control surveys, and premium audits for carriers and MGAs. Southwest Florida onsite &amp; remote virtual audits — one point of contact for every file.">
 <meta property="og:url" content="https://atlascrestllc.com/">
 <meta property="og:image" content="https://atlascrestllc.com/assets/og-share-1200x630.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,231 +19,131 @@
 <meta property="og:image:alt" content="Atlas Crest LLC">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/atlas-crest-shield.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=1">
+<link rel="stylesheet" href="/css/site.css?v=2">
 <style>
 /* ── Home page ─────────────────────────────────────────────────── */
 .wrap { max-width: 1280px; margin: 0 auto; }
 .rule-b { border-bottom: 1px solid var(--color-divider); }
 
 .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px; }
-.sec-head h2 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+.sec-head h2 { font-size: 16px; letter-spacing: .12em; text-transform: uppercase; margin: 0; font-family: var(--font-body); font-weight: 800; color: var(--color-forest); }
 .sec-head .rule { flex: 1; height: 1px; background: var(--color-divider); }
 
 /* hero */
-.hero-grid { display: grid; grid-template-columns: 1.32fr 1fr; gap: 64px; align-items: start; }
-.hero-eyebrow { margin-bottom: 22px; }
-.hero-title { font-size: 62px; line-height: 1.02; letter-spacing: -.02em; margin: 0 0 26px; max-width: 15ch; }
-.hero-lead { max-width: 52ch; margin-bottom: 32px; }
+.hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 56px; align-items: center; }
+.hero-eyebrow { margin-bottom: 16px; }
+.hero-title { font-size: 52px; line-height: 1.08; margin: 0 0 20px; max-width: 16ch; }
+.hero-lead { max-width: 54ch; margin-bottom: 28px; }
 .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero-ctas .btn { padding: 13px 24px; font-size: 15px; }
-.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 52px; border-top: 1px solid var(--color-divider); }
-.stat { padding: 18px 20px 0; }
-.stat:first-child { padding-left: 0; }
-.stat:last-child { padding-right: 0; }
-.stat + .stat { border-left: 0; }
-.stat:not(:last-child) { border-right: 1px solid var(--color-divider); }
-.stat-num { font: 600 30px var(--font-heading); color: var(--color-accent-700); }
-.stat-cap { font-size: 12px; color: var(--color-muted); line-height: 1.4; }
-.hero-figure { aspect-ratio: 4 / 5; }
-.ph-kicker {
-  font: 600 12px var(--font-heading); letter-spacing: .14em;
-  text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 6px;
+.hero-ctas .btn { padding: 13px 24px; font-size: 14.5px; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--color-divider); }
+.stat-num { font: 700 22px var(--font-heading); color: var(--color-forest); margin-bottom: 4px; }
+.stat-cap { font-size: 12.5px; color: var(--color-muted); line-height: 1.45; }
+
+.hero-card {
+  padding: 28px;
+  border-top: 4px solid var(--color-brass);
+  display: flex; flex-direction: column; gap: 16px;
 }
-.hero-figure .ph-cap { max-width: 24ch; line-height: 1.45; font-size: 11.5px; }
+.hero-card-kicker {
+  font: 700 11px var(--font-body); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--color-brass-dark);
+}
+.hero-card h3 { font-size: 24px; line-height: 1.2; }
+.hero-checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.hero-checklist li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 11px 0; border-bottom: 1px solid var(--color-divider);
+  font-size: 13.5px; color: #2b3a34; line-height: 1.5;
+}
+.hero-checklist li:last-child { border-bottom: 0; padding-bottom: 0; }
+.hero-check-mark { color: var(--color-brass-dark); font-weight: 800; flex: none; }
 
 /* three ways in */
 .sec-doors { padding: 60px var(--pad-x); }
-.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .ac-door {
   text-decoration: none; color: inherit; padding: 28px;
-  display: flex; flex-direction: column; gap: 14px; min-height: 290px;
-  transition: background .16s;
+  display: flex; flex-direction: column; gap: 12px; min-height: 268px;
+  border-top: 4px solid var(--color-forest);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
 }
-.ac-door:hover { background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
-.ac-door:hover .ac-doorlink { color: var(--color-accent-700); }
-.door-num { font: 600 34px var(--font-heading); color: color-mix(in srgb, var(--color-text) 22%, transparent); line-height: 1; }
-.ac-door h3 { font-size: 26px; margin: 0; }
-.ac-door p { font-size: 13.5px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 72%, transparent); margin: 0; flex: 1; }
+.ac-door:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); border-top-color: var(--color-brass); }
+.door-num { font: 700 12px var(--font-body); letter-spacing: .14em; color: var(--color-brass-dark); }
+.ac-door h3 { font-size: 24px; margin: 0; }
+.ac-door p { font-size: 14px; line-height: 1.58; color: #40504a; margin: 0; flex: 1; }
 .ac-doorlink {
-  font: 600 13px var(--font-heading); letter-spacing: .08em;
-  text-transform: uppercase; color: var(--color-accent);
+  font: 700 13px var(--font-body); letter-spacing: .04em;
+  color: var(--color-forest);
 }
 
-/* the finding we see most (dark) */
-.sec-finding { padding: 72px var(--pad-x); }
-.finding-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
-.finding-grid h2 { font-size: 44px; line-height: 1.06; margin: 0 0 22px; max-width: 20ch; }
-.finding-grid .body-p {
-  font-size: 15.5px; line-height: 1.62;
-  color: color-mix(in srgb, var(--ac-field-ink) 82%, transparent); margin: 0 0 16px;
-}
-.finding-grid .body-p:last-of-type { margin-bottom: 26px; }
-.sec-finding .btn-secondary { padding: 12px 22px; font-size: 14px; }
-.fig-frame { padding: 26px; }
-.fig-frame figcaption {
-  margin: 0 0 18px; color: color-mix(in srgb, var(--ac-field-ink) 60%, transparent);
-  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-}
-.fig-table { width: 100%; border-collapse: collapse; color: var(--ac-field-ink); }
-.fig-table th {
-  font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
-  text-align: left; padding: 0 0 10px;
-  color: color-mix(in srgb, var(--ac-field-ink) 62%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--ac-field-ink) 26%, transparent);
-}
-.fig-table th.num, .fig-table td.num { text-align: right; }
-.fig-table td {
-  padding: 12px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--ac-field-ink) 15%, transparent);
-}
-.fig-table td.small { font-size: 13px; }
-.fig-hot { color: var(--color-accent-400); }
-.fig-rows { display: none; flex-direction: column; }
-.fig-row {
-  display: flex; justify-content: space-between; padding: 9px 0; font-size: 13px;
-  border-bottom: 1px solid color-mix(in srgb, var(--ac-field-ink) 15%, transparent);
-}
-.fig-row:last-child { border-bottom: 0; }
-.fig-row .lab { color: color-mix(in srgb, var(--ac-field-ink) 70%, transparent); }
-.fig-total {
-  display: flex; justify-content: space-between; align-items: baseline;
-  margin-top: 22px; padding-top: 16px;
-  border-top: 1px solid color-mix(in srgb, var(--ac-field-ink) 26%, transparent);
-}
-.fig-total .lab { font-size: 12.5px; color: color-mix(in srgb, var(--ac-field-ink) 70%, transparent); }
-.fig-total .amt { font: 600 30px var(--font-heading); }
-
-/* certificate tracking tabs */
-.sec-tracking { padding: 66px var(--pad-x); }
-.sec-tracking .ac-lead { max-width: 60ch; margin-bottom: 32px; }
-.sec-tracking .sec-head { margin-bottom: 8px; }
-.tabstrip {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-  background: var(--color-divider); border: 1px solid var(--color-divider);
-}
-.tabstrip button {
-  display: flex; flex-direction: column; gap: 8px; align-items: flex-start; text-align: left;
-  cursor: pointer; font-family: var(--font-heading); font-weight: 600;
-  padding: 18px 20px; border: 0; border-radius: 0;
-  background: var(--color-bg); color: var(--color-text); transition: background .16s;
-}
-.tabstrip button:not(.is-selected):hover { background: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg)); }
-.tabstrip button.is-selected { background: var(--color-accent); color: var(--color-bg); }
-.tabstrip .t-num { font-size: 12px; letter-spacing: .12em; }
-.tabstrip button:not(.is-selected) .t-num { color: var(--color-caption); }
-.tabstrip .t-title { font-size: 19px; line-height: 1.1; }
-.tabpanel-frame { margin-top: 26px; padding: 30px 32px; }
-.tabpanel { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: start; }
-.tabpanel .ac-eyebrow { margin-bottom: 12px; }
-.tabpanel .t-body { font-size: 16.5px; line-height: 1.6; margin: 0; max-width: 46ch; }
-.tabpanel ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-.tabpanel li {
-  font-size: 13.5px; line-height: 1.5; padding: 12px 0;
-  border-bottom: 1px solid var(--color-divider); display: flex; gap: 12px;
-  color: color-mix(in srgb, var(--color-text) 78%, transparent);
-}
-.tabpanel li .plus { color: var(--color-accent); font-family: var(--font-heading); }
+/* dark operating standard band */
+.sec-standard { padding: 68px var(--pad-x); }
+.standard-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: end; margin-bottom: 36px; }
+.standard-head h2 { font-size: 40px; line-height: 1.1; margin-top: 12px; max-width: 18ch; }
+.standard-head p { font-size: 15.5px; line-height: 1.65; color: #d5e2dc; }
+.step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step-card { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.step-num { font: 700 11px var(--font-body); letter-spacing: .16em; color: var(--color-accent-400); }
+.step-card h3 { font-size: 20px; color: #ffffff; }
+.step-card p { font-size: 13.5px; line-height: 1.55; color: #cfddd7; }
 
 /* service lines */
-.sec-services { padding: 66px var(--pad-x); }
-.sec-services .sec-head { margin-bottom: 30px; }
-.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.svc { padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
+.sec-services { padding: 64px var(--pad-x); }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.svc { padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 196px; }
 .card-kicker {
-  font: 600 10px var(--font-heading); letter-spacing: .14em;
-  text-transform: uppercase; color: var(--color-caption);
+  font: 700 10.5px var(--font-body); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--color-brass-dark);
 }
-.card-title { font-size: 20px; margin: 0; line-height: 1.15; }
-.card-body {
-  font-size: 13px; line-height: 1.55; margin: 0; flex: 1;
-  color: color-mix(in srgb, var(--color-text) 78%, transparent);
-}
+.card-title { font-size: 20px; margin: 0; line-height: 1.2; }
+.card-body { font-size: 13.5px; line-height: 1.58; margin: 0; flex: 1; color: #40504a; }
 .svc-tint {
-  gap: 12px; text-decoration: none; color: inherit;
-  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  text-decoration: none; color: inherit;
+  background: linear-gradient(180deg, #f3f8f5 0%, #ffffff 100%);
+  border-top: 4px solid var(--color-brass);
 }
-.svc-tint:hover .ac-doorlink { color: var(--color-accent-700); }
+.svc-tint:hover { box-shadow: var(--shadow-card-hover); }
 
 /* contact */
-.sec-contact { padding: 70px var(--pad-x); }
-.contact-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; }
-.contact-grid .ac-eyebrow { margin-bottom: 20px; }
-.contact-h2 { font-size: 40px; line-height: 1.06; margin: 0 0 20px; max-width: 18ch; }
-.contact-grid .ac-lead { max-width: 44ch; margin-bottom: 30px; }
+.sec-contact { padding: 68px var(--pad-x); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; }
+.contact-grid .ac-eyebrow { margin-bottom: 14px; }
+.contact-h2 { font-size: 38px; line-height: 1.1; margin: 0 0 18px; max-width: 17ch; }
+.contact-grid .ac-lead { max-width: 46ch; margin-bottom: 26px; }
 .crows { display: grid; gap: 0; border-top: 1px solid var(--color-divider); }
 .crow {
-  display: flex; justify-content: space-between; padding: 14px 0;
-  border-bottom: 1px solid var(--color-divider); font-size: 13.5px;
+  display: flex; justify-content: space-between; gap: 16px; padding: 14px 0;
+  border-bottom: 1px solid var(--color-divider); font-size: 14px;
 }
-.intake { padding: 30px; display: flex; flex-direction: column; gap: 18px; }
+.intake { padding: 30px; display: flex; flex-direction: column; gap: 16px; border-top: 4px solid var(--color-forest); }
 .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .aud-seg { display: flex; width: 100%; }
 .aud-seg label { flex: 1; justify-content: center; }
 .intake textarea.input { min-height: 104px; }
 .intake .btn-primary { padding: 13px; font-size: 15px; }
-.form-note { font-size: 11.5px; color: var(--color-caption); margin: 0; }
-.opt { color: #a0a0a4; }
+.form-note { font-size: 12px; color: var(--color-caption); margin: 0; }
+.opt { color: var(--color-caption); font-weight: 400; }
 
 /* ── responsive ────────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .sec-head h2 { font-size: 13px; }
-  .sec-head { margin-bottom: 18px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-title { font-size: 34px; margin-bottom: 14px; }
+  .hero-lead { font-size: 15px; margin-bottom: 20px; }
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; }
+  .stat-row { grid-template-columns: 1fr; gap: 14px; margin-top: 26px; padding-top: 18px; }
 
-  .hero-grid { grid-template-columns: 1fr; gap: 26px; }
-  .hero-eyebrow { margin-bottom: 14px; }
-  .hero-title { font-size: 38px; line-height: 1.03; margin: 0 0 16px; }
-  .hero-lead { font-size: 15px; margin-bottom: 22px; }
-  .hero-ctas { flex-direction: column; gap: 10px; }
-  .hero-ctas .btn { width: 100%; padding: 14px; }
-  .hero-figure { display: none; }
-  .stat-row { grid-template-columns: 1fr 1fr; margin-top: 26px; }
-  .stat { padding: 16px 14px 0 0; }
-  .stat:nth-child(3) { display: none; }
-  .stat:nth-child(2) { border-right: 0; padding-right: 0; padding-left: 14px; }
-  .stat-num { font-size: 26px; }
-  .stat-cap { font-size: 11.5px; }
-
-  .sec-doors, .sec-tracking, .sec-services, .sec-contact { padding: 30px 20px; }
-  .doors { grid-template-columns: 1fr; gap: 16px; }
-  .ac-door { min-height: 0; padding: 20px; gap: 8px; }
-  .door-num { font-size: 24px; }
-  .ac-door h3 { font-size: 22px; }
-  .ac-door p { font-size: 13px; }
-  .ac-doorlink { font-size: 12px; }
-
-  .sec-finding { padding: 34px 20px; }
-  .finding-grid { grid-template-columns: 1fr; gap: 24px; }
-  .finding-grid h2 { font-size: 32px; margin-bottom: 14px; }
-  .finding-grid .body-p { font-size: 14.5px; }
-  .fig-frame { padding: 20px; }
-  .fig-frame figcaption { margin-bottom: 14px; font-size: 10px; }
-  .fig-table { display: none; }
-  .fig-rows { display: flex; }
-  .fig-total { margin-top: 16px; padding-top: 14px; }
-  .fig-total .lab { font-size: 11.5px; }
-  .fig-total .amt { font-size: 24px; }
-
-  .tabstrip { grid-template-columns: 1fr; }
-  .tabstrip button { flex-direction: row; align-items: baseline; gap: 12px; padding: 14px 16px; }
-  .tabstrip .t-num { font-size: 11px; }
-  .tabstrip .t-title { font-size: 17px; }
-  .tabpanel-frame { margin-top: 20px; padding: 20px; }
-  .tabpanel { grid-template-columns: 1fr; gap: 18px; }
-  .tabpanel .t-body { font-size: 14.5px; }
-
-  .svc-grid { grid-template-columns: 1fr; gap: 16px; }
-  .svc { min-height: 0; }
-
-  .contact-grid { grid-template-columns: 1fr; gap: 28px; }
-  .contact-h2 { font-size: 28px; line-height: 1.08; margin-bottom: 12px; }
+  .sec-doors, .sec-services, .sec-contact, .sec-standard { padding: 36px 18px; }
+  .doors, .svc-grid, .step-grid, .standard-head, .contact-grid { grid-template-columns: 1fr; gap: 16px; }
+  .standard-head h2 { font-size: 28px; }
+  .contact-h2 { font-size: 28px; }
   .form-2col { grid-template-columns: 1fr; }
   .aud-seg { flex-direction: column; }
-  .aud-seg label { justify-content: flex-start; padding: 12px 14px; }
-  .aud-seg label + label { border-left: 0; border-top: 1px solid var(--color-divider); }
+  .aud-seg label { justify-content: flex-start; padding: 11px 14px; }
+  .aud-seg label + label { border-left: 0; border-top: 1px solid #cbd5cf; }
   .intake { padding: 20px; }
+  .crow { flex-direction: column; gap: 2px; }
 }
 </style>
 </head>
@@ -259,23 +159,23 @@
   </a>
   <nav class="ac-nav" aria-label="Primary">
     <a href="/field-services.html">Field Services</a>
-    <a href="/business-services.html">Business Services</a>
     <a href="/coverage.html">Coverage</a>
+    <a href="/network.html">Field Network</a>
     <a href="/about.html">About</a>
     <a href="/careers.html">Careers</a>
-  <a href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+    <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
   </nav>
-  <a class="btn btn-primary blueprint" href="/contact.html">Contact us<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a>
+  <a class="btn btn-primary" href="/contact.html">Contact us</a>
   <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="ac-drawer" aria-label="Mobile">
     <a href="/" aria-current="page">Home</a>
     <a href="/field-services.html">Field Services</a>
-    <a href="/business-services.html">Business Services</a>
     <a href="/coverage.html">Coverage</a>
+    <a href="/network.html">Field Network</a>
     <a href="/about.html">About</a>
     <a href="/careers.html">Careers</a>
     <a href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-    <a class="btn btn-primary blueprint" href="/contact.html">Contact us<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a>
+    <a class="btn btn-primary" href="/contact.html">Contact us</a>
   </nav>
 </header>
 
@@ -285,87 +185,38 @@
 <section class="ac-hero rule-b">
   <div class="wrap hero-grid">
     <div>
-      <p class="ac-eyebrow hero-eyebrow">Atlas Crest LLC · Florida</p>
-      <h1 class="hero-title">Risk gets priced in the records.</h1>
-      <p class="ac-lead hero-lead">We are an insurance services firm that works the evidence side of risk. Payroll, class codes, certificates, and the condition of the building itself — the details that decide what a policy is worth and what an audit will find.</p>
+      <p class="ac-eyebrow hero-eyebrow">Atlas Crest LLC &middot; Southwest Florida</p>
+      <h1 class="hero-title">Carrier inspections &amp; premium audits, returned complete.</h1>
+      <p class="ac-lead hero-lead">We deliver commercial loss control surveys, underwriting property inspections, and workers' compensation and general liability premium audits for insurance carriers, MGAs, and vendor networks — with one point of contact for every file.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary blueprint" href="/contact.html">Discuss an assignment<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a>
+        <a class="btn btn-primary" href="/contact.html">Discuss an assignment</a>
+        <a class="btn btn-secondary" href="/field-services.html">Explore field services</a>
       </div>
       <div class="stat-row">
         <div class="stat">
-          <div class="stat-num">Both sides</div>
-          <div class="stat-cap">of the file — we audit for carriers and prepare for the insured</div>
+          <div class="stat-num">One contact</div>
+          <div class="stat-cap">One point of contact for every file — from intake through carrier delivery.</div>
         </div>
         <div class="stat">
-          <div class="stat-num">Onsite &amp; remote</div>
-          <div class="stat-cap">attended where the file needs eyes on the risk, remote where it does not</div>
+          <div class="stat-num">Southwest Florida</div>
+          <div class="stat-cap">Direct onsite field coverage across SWFL, plus remote virtual &amp; mail audits nationwide.</div>
         </div>
         <div class="stat">
-          <div class="stat-num">WC · GL</div>
-          <div class="stat-cap">and specialty commercial lines, audited and inspected</div>
+          <div class="stat-num">QA reviewed</div>
+          <div class="stat-cap">Every report, photo set, and payroll reconciliation checked internally before submit.</div>
         </div>
       </div>
     </div>
-    <div class="blueprint ac-placeholder hero-figure">
-      <svg viewBox="0 0 400 500" role="img" aria-label="Blueprint elevation drawing of a commercial building with survey dimensions" style="width:100%;height:100%;display:block;color:var(--color-accent)" fill="none" stroke="currentColor" stroke-width="1.2">
-        <!-- north arrow -->
-        <g stroke-width="1">
-          <circle cx="48" cy="52" r="14"/>
-          <path d="M48 62 L48 42 M48 42 L44 48 M48 42 L52 48"/>
-          <text x="48" y="84" text-anchor="middle" font-family="Barlow Condensed, Arial, sans-serif" font-size="9" letter-spacing="2" fill="currentColor" stroke="none">N</text>
-        </g>
-        <!-- overall width dimension -->
-        <g stroke-width="1" opacity=".85">
-          <path d="M60 140 L340 140 M60 134 L60 146 M340 134 L340 146 M60 140 L68 137 L68 143 Z M340 140 L332 137 L332 143 Z"/>
-          <text x="200" y="133" text-anchor="middle" font-family="Barlow Condensed, Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none">84'-0&quot;</text>
-        </g>
-        <!-- height dimension -->
-        <g stroke-width="1" opacity=".85">
-          <path d="M368 180 L368 430 M362 180 L374 180 M362 430 L374 430"/>
-          <text x="381" y="308" text-anchor="middle" font-family="Barlow Condensed, Arial, sans-serif" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none" transform="rotate(90 381 308)">26'-0&quot;</text>
-        </g>
-        <!-- building shell -->
-        <rect x="60" y="180" width="280" height="250"/>
-        <path d="M60 196 L340 196"/> <!-- parapet line -->
-        <!-- rooftop unit -->
-        <rect x="248" y="158" width="52" height="22"/>
-        <path d="M254 158 L254 180 M294 158 L294 180" opacity=".5"/>
-        <!-- storefront: door + windows -->
-        <rect x="84" y="330" width="44" height="100"/>
-        <circle cx="120" cy="384" r="2.5"/>
-        <rect x="152" y="330" width="70" height="72"/>
-        <path d="M152 366 L222 366 M187 330 L187 402" opacity=".6"/>
-        <rect x="246" y="330" width="70" height="72"/>
-        <path d="M246 366 L316 366 M281 330 L281 402" opacity=".6"/>
-        <!-- upper windows -->
-        <rect x="84" y="228" width="52" height="56"/>
-        <rect x="174" y="228" width="52" height="56"/>
-        <rect x="264" y="228" width="52" height="56"/>
-        <path d="M110 228 L110 284 M200 228 L200 284 M290 228 L290 284" opacity=".6"/>
-        <!-- wall-mounted panel -->
-        <rect x="330" y="348" width="10" height="22"/>
-        <!-- leaders -->
-        <g stroke-width="1" opacity=".9">
-          <path d="M274 152 L274 118 L318 118"/>
-          <text x="322" y="121" font-family="Barlow Condensed, Arial, sans-serif" font-size="10" letter-spacing="1.5" fill="currentColor" stroke="none">RTU-1</text>
-          <path d="M340 356 L360 300 L330 300" transform="translate(6 0)"/>
-          <text x="286" y="296" font-family="Barlow Condensed, Arial, sans-serif" font-size="10" letter-spacing="1.5" fill="currentColor" stroke="none">PANEL</text>
-        </g>
-        <!-- ground line + hatch -->
-        <path d="M36 430 L364 430" stroke-width="1.6"/>
-        <g stroke-width="1" opacity=".7">
-          <path d="M44 442 L56 430 M68 442 L80 430 M92 442 L104 430 M116 442 L128 430 M140 442 L152 430 M164 442 L176 430 M188 442 L200 430 M212 442 L224 430 M236 442 L248 430 M260 442 L272 430 M284 442 L296 430 M308 442 L320 430 M332 442 L344 430"/>
-        </g>
-        <!-- titleblock -->
-        <g stroke-width="1">
-          <rect x="36" y="458" width="328" height="26"/>
-          <path d="M232 458 L232 484 M300 458 L300 484"/>
-          <text x="44" y="475" font-family="Barlow Condensed, Arial, sans-serif" font-size="10" letter-spacing="1.8" fill="currentColor" stroke="none">ATLAS CREST — FIELD SURVEY</text>
-          <text x="240" y="475" font-family="Barlow Condensed, Arial, sans-serif" font-size="10" letter-spacing="1.8" fill="currentColor" stroke="none">A-1</text>
-          <text x="308" y="475" font-family="Barlow Condensed, Arial, sans-serif" font-size="10" letter-spacing="1.5" fill="currentColor" stroke="none">VERIFIED</text>
-        </g>
-      </svg>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+    <div class="blueprint hero-card">
+      <div class="hero-card-kicker">Built for carrier &amp; MGA underwriting teams</div>
+      <h3>What arrives in your portal on every file</h3>
+      <ul class="hero-checklist">
+        <li><span class="hero-check-mark">&#10003;</span><span><strong>Commercial Loss Control &amp; COPE Surveys:</strong> On-site wheel measurements, clear labeled photos, verified contact interviews, and actionable recommendations.</span></li>
+        <li><span class="hero-check-mark">&#10003;</span><span><strong>WC &amp; GL Premium Audits:</strong> Source payroll, quarterly 941/state wage filings, subcontractor coverage checks, and state officer verification reconciled cleanly.</span></li>
+        <li><span class="hero-check-mark">&#10003;</span><span><strong>Vetted Field Network:</strong> Direct Southwest Florida coverage backed by vetted inspectors administered in-house under one file standard.</span></li>
+        <li><span class="hero-check-mark">&#10003;</span><span><strong>Zero Runaround:</strong> Prompt weekday scheduling, transparent status updates, and one point of contact for every file.</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -374,147 +225,63 @@
 <section class="sec-doors rule-b">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Three ways in</h2>
+      <h2>How we work with you</h2>
       <div class="rule"></div>
     </div>
     <div class="doors">
-      <a class="ac-door blueprint" id="carriers" href="/field-services.html">
-        <div class="door-num">01</div>
-        <h3>Carriers &amp; MGAs</h3>
-        <p>Premium audits, loss control surveys, and commercial property inspections — verified against what the policy actually rates on, returned as a file your underwriter can close.</p>
-        <span class="ac-doorlink">Field services →</span>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <a class="ac-door blueprint" id="carriers" href="/field-services.html#loss-control">
+        <div class="door-num">01 &middot; CARRIERS &amp; MGAS</div>
+        <h3>Commercial Field Inspections</h3>
+        <p>Underwriting loss control surveys, commercial property COPE inspections, habitational/HOA surveys, and builder's risk visits — documented cleanly so your underwriter can close the file without a second request.</p>
+        <span class="ac-doorlink">Inspection services &rarr;</span>
       </a>
-      <a class="ac-door blueprint" id="business" href="/business-services.html">
-        <div class="door-num">02</div>
-        <h3>Businesses</h3>
-        <p>Subcontractor certificates collected, verified, and chased before they lapse — plus audit preparation, so the premium you are charged reflects the work you actually did.</p>
-        <span class="ac-doorlink">Business services →</span>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <a class="ac-door blueprint" id="audits" href="/field-services.html#audits">
+        <div class="door-num">02 &middot; PREMIUM AUDITS</div>
+        <h3>WC &amp; GL Premium Audits</h3>
+        <p>Physical, virtual, and mail audits across workers' compensation, general liability, and specialty commercial lines — verified to source payroll, tax filings, and state coverage records.</p>
+        <span class="ac-doorlink">Premium audit services &rarr;</span>
       </a>
       <a class="ac-door blueprint" id="network" href="/careers.html">
-        <div class="door-num">03</div>
-        <h3>Careers</h3>
-        <p>We are hiring field inspectors, loss-control surveyors, and premium auditors, plus a remote office assistant. Short application, and we reply by email.</p>
-        <span class="ac-doorlink">See open roles →</span>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="door-num">03 &middot; FIELD NETWORK &amp; CAREERS</div>
+        <h3>Join Atlas Crest</h3>
+        <p>We are recruiting vetted inspectors, loss-control surveyors, and premium auditors in Southwest Florida and expansion markets, plus an Executive Assistant / Operations Coordinator.</p>
+        <span class="ac-doorlink">See open roles &rarr;</span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ── The finding we see most ──────────────────────────────────── -->
-<section class="ac-field-section on-dark sec-finding">
-  <div class="wrap finding-grid">
-    <div>
-      <p class="ac-eyebrow" style="margin-bottom:20px">The finding we see most</p>
-      <h2>An uninsured sub becomes your payroll.</h2>
-      <p class="body-p">You asked for a certificate. You got one. Then the policy lapsed mid-job, or it never covered the trade the work fell under. Nobody was watching the dates.</p>
-      <p class="body-p">At audit, every dollar you cannot document gets reclassified to your payroll at your rate. We have sat in the auditor's chair and written that charge. Now we work the other side of it.</p>
-      <a class="btn btn-secondary" href="#tracking">How certificate tracking works</a>
+<!-- ── Operating Standard (Dark Forest & Brass Band) ────────────── -->
+<section class="ac-field-section on-dark sec-standard">
+  <div class="wrap">
+    <div class="standard-head">
+      <div>
+        <p class="ac-eyebrow">The Atlas Crest Standard</p>
+        <h2>Engineered to prevent incomplete files and carrier returns.</h2>
+      </div>
+      <p>Every assignment moves through a disciplined internal workflow with clear deadlines, verified contact logs, and internal QA review before anything reaches your portal — with one point of contact for every file.</p>
     </div>
-    <figure class="blueprint fig-frame">
-      <figcaption>Illustrative example — fictional figures, not a client file</figcaption>
-      <table class="fig-table">
-        <thead>
-          <tr>
-            <th>Paid to sub</th>
-            <th>Certificate</th>
-            <th class="num">Rated as</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>$48,000</td><td class="small">Current, trade matches</td><td class="num small">Subcontracted</td></tr>
-          <tr><td>$31,500</td><td class="small">Expired mid-job</td><td class="num small fig-hot">Your payroll · 5403</td></tr>
-          <tr><td>$18,000</td><td class="small">None produced</td><td class="num small fig-hot">Your payroll · 5403</td></tr>
-        </tbody>
-      </table>
-      <div class="fig-rows">
-        <div class="fig-row"><span>$48,000</span><span class="lab">Subcontracted</span></div>
-        <div class="fig-row"><span>$31,500</span><span class="fig-hot">Your payroll · 5403</span></div>
-        <div class="fig-row"><span>$18,000</span><span class="fig-hot">Your payroll · 5403</span></div>
+    <div class="step-grid">
+      <div class="blueprint step-card">
+        <div class="step-num">STEP 01</div>
+        <h3>Intake &amp; Pre-Call Prep</h3>
+        <p>Orders are verified immediately on receipt, carrier rules and coverage lines are loaded, and first contact starts promptly within SLA.</p>
       </div>
-      <div class="fig-total">
-        <span class="lab">Additional premium assessed at audit</span>
-        <span class="amt">$6,138</span>
+      <div class="blueprint step-card">
+        <div class="step-num">STEP 02</div>
+        <h3>Coordinated Scheduling</h3>
+        <p>Insured scheduling, records collection, and agent follow-ups are coordinated directly so site visits and virtual audits stay on schedule.</p>
       </div>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    </figure>
-  </div>
-</section>
-
-<!-- ── Certificate tracking, step by step ───────────────────────── -->
-<section id="tracking" class="sec-tracking rule-b">
-  <div class="wrap" data-tabs>
-    <div class="sec-head">
-      <h2>Certificate tracking, step by step</h2>
-      <div class="rule"></div>
-    </div>
-    <p class="ac-lead">Documents are read and filed within minutes of arriving. Every open item carries a follow-up date, and nothing closes until the file is complete.</p>
-    <div class="tabstrip" role="tablist" aria-label="Certificate tracking steps">
-      <button type="button" role="tab" id="track-tab-0" aria-controls="track-panel-0" data-tab="0">
-        <span class="t-num">01</span>
-        <span class="t-title">Collect</span>
-      </button>
-      <button type="button" role="tab" id="track-tab-1" aria-controls="track-panel-1" data-tab="1">
-        <span class="t-num">02</span>
-        <span class="t-title">Verify</span>
-      </button>
-      <button type="button" role="tab" id="track-tab-2" aria-controls="track-panel-2" data-tab="2">
-        <span class="t-num">03</span>
-        <span class="t-title">Chase</span>
-      </button>
-      <button type="button" role="tab" id="track-tab-3" aria-controls="track-panel-3" data-tab="3">
-        <span class="t-num">04</span>
-        <span class="t-title">Hand over</span>
-      </button>
-    </div>
-    <div class="blueprint tabpanel-frame">
-      <div class="tabpanel" role="tabpanel" id="track-panel-0" aria-labelledby="track-tab-0" data-tab-panel="0">
-        <div>
-          <p class="ac-eyebrow">Step one — collect</p>
-          <p class="t-body">We take your vendor list and go after every certificate on it directly, so your team is not the one sending reminder emails.</p>
-        </div>
-        <ul>
-          <li><span class="plus">+</span>Requests sent to each sub and their agent</li>
-          <li><span class="plus">+</span>Existing files inventoried against what you paid out</li>
-          <li><span class="plus">+</span>Missing documents logged with an owner and a date</li>
-        </ul>
+      <div class="blueprint step-card">
+        <div class="step-num">STEP 03</div>
+        <h3>Field Survey or Audit</h3>
+        <p>We or a vetted inspector attend the risk or reconcile the audit records to one scope, measurement, and photo caption standard.</p>
       </div>
-      <div class="tabpanel" role="tabpanel" id="track-panel-1" aria-labelledby="track-tab-1" data-tab-panel="1" hidden>
-        <div>
-          <p class="ac-eyebrow">Step two — verify</p>
-          <p class="t-body">A certificate on file is not the same as a certificate that holds up. We check what an auditor checks.</p>
-        </div>
-        <ul>
-          <li><span class="plus">+</span>Policy term covers the period the work was performed</li>
-          <li><span class="plus">+</span>Coverage matches the trade, not just the name</li>
-          <li><span class="plus">+</span>Exclusions and endorsements read, not skimmed</li>
-        </ul>
+      <div class="blueprint step-card">
+        <div class="step-num">STEP 04</div>
+        <h3>Internal QA &amp; Delivery</h3>
+        <p>Every file passes an internal carrier-specific QA pass before submission — delivering complete, consistent reports on time.</p>
       </div>
-      <div class="tabpanel" role="tabpanel" id="track-panel-2" aria-labelledby="track-tab-2" data-tab-panel="2" hidden>
-        <div>
-          <p class="ac-eyebrow">Step three — chase</p>
-          <p class="t-body">Renewals are pursued before the lapse, not discovered after it. Nothing sits waiting on a desk.</p>
-        </div>
-        <ul>
-          <li><span class="plus">+</span>Expiry dates tracked with advance follow-up</li>
-          <li><span class="plus">+</span>Cancellations caught and escalated same day</li>
-          <li><span class="plus">+</span>Gaps flagged while you can still fix them</li>
-        </ul>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="track-panel-3" aria-labelledby="track-tab-3" data-tab-panel="3" hidden>
-        <div>
-          <p class="ac-eyebrow">Step four — hand over</p>
-          <p class="t-body">When the audit is scheduled you hand over one complete file instead of assembling it under a deadline.</p>
-        </div>
-        <ul>
-          <li><span class="plus">+</span>Certificates indexed to the payments they cover</li>
-          <li><span class="plus">+</span>Payroll split by class code</li>
-          <li><span class="plus">+</span>Officer exclusions and waivers documented</li>
-        </ul>
-      </div>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     </div>
   </div>
 </section>
@@ -523,46 +290,40 @@
 <section class="sec-services rule-b">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Service lines</h2>
+      <h2>Core service lines</h2>
       <div class="rule"></div>
     </div>
     <div class="svc-grid">
       <div class="blueprint svc">
-        <span class="card-kicker">Businesses</span>
-        <h4 class="card-title">COI &amp; subcontractor compliance</h4>
-        <p class="card-body">Limits, dates, endorsements, waivers — collected, checked against the trade, and renewed before they lapse. Current status any time you ask.</p>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="card-kicker">Field Inspections</span>
+        <h4 class="card-title">Loss Control &amp; Risk Surveys</h4>
+        <p class="card-body">Onsite fire, life-safety, occupancy, and hazard surveys documented with specific labeled photographs and clear, actionable recommendations.</p>
       </div>
       <div class="blueprint svc">
-        <span class="card-kicker">Businesses</span>
-        <h4 class="card-title">Premium audit preparation</h4>
-        <p class="card-body">Payroll split by class, subs matched to certificates, officer exclusions documented — assembled the way an auditor will actually ask for it.</p>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="card-kicker">Field Inspections</span>
+        <h4 class="card-title">Commercial Property &amp; COPE</h4>
+        <p class="card-body">Construction, occupancy, protection, exposure, wheel-measured building footprints, and replacement-cost details captured cleanly for underwriting.</p>
       </div>
       <div class="blueprint svc">
-        <span class="card-kicker">Carriers &amp; MGAs</span>
-        <h4 class="card-title">Premium audit services</h4>
-        <p class="card-body">Workers' compensation, general liability, and specialty commercial lines. Payroll, sales, and unit exposures verified against the rating basis.</p>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="card-kicker">Premium Audits</span>
+        <h4 class="card-title">Workers' Comp &amp; GL Audits</h4>
+        <p class="card-body">Physical, virtual, and mail audits verifying payroll, gross sales, class codes, officer status, and subcontractor documentation against source records.</p>
       </div>
       <div class="blueprint svc">
-        <span class="card-kicker">Carriers &amp; MGAs</span>
-        <h4 class="card-title">Loss control &amp; risk inspections</h4>
-        <p class="card-body">Onsite fire, life-safety, and hazard surveys documented with photographs, plus recommendations a policyholder can act on.</p>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="card-kicker">Specialty Lines</span>
+        <h4 class="card-title">Habitational, HOA &amp; Builder's Risk</h4>
+        <p class="card-body">Multi-family apartments, HOA common areas, commercial auto/garage facilities, and active construction sites documented to carrier requirements.</p>
       </div>
       <div class="blueprint svc">
-        <span class="card-kicker">Carriers &amp; MGAs</span>
-        <h4 class="card-title">Commercial property inspections</h4>
-        <p class="card-body">COPE data, replacement-cost detail, occupancy and condition — captured cleanly for the underwriting file.</p>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="card-kicker">Remote Audits</span>
+        <h4 class="card-title">Virtual &amp; Reopened Audit Files</h4>
+        <p class="card-body">Structured remote record collection, thorough owner interviews, and clear written explanations on disputed or reopened audit files.</p>
       </div>
       <a class="blueprint svc svc-tint" href="/coverage.html">
-        <span class="card-kicker">Coverage</span>
-        <h4 class="card-title">Onsite and remote</h4>
-        <p class="card-body">Some work has to be attended in person; the rest is records work, and records work has no territory. Where an assignment sits outside our reach, we place it with a vetted inspector and administer the file ourselves.</p>
-        <span class="ac-doorlink">See coverage →</span>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="card-kicker">Territory &amp; Capacity</span>
+        <h4 class="card-title">Southwest Florida &amp; Vetted Network</h4>
+        <p class="card-body">Direct onsite inspections across Southwest Florida, remote virtual audits without territory limits, and assignments placed with vetted inspectors administered in-house.</p>
+        <span class="ac-doorlink">See coverage &amp; capacity &rarr;</span>
       </a>
     </div>
   </div>
@@ -573,12 +334,12 @@
   <div class="wrap contact-grid">
     <div>
       <p class="ac-eyebrow">Contact</p>
-      <h2 class="contact-h2">Tell us what needs handling.</h2>
-      <p class="ac-lead">An audit file, a stack of certificates nobody has looked at, or a territory you need covered. Send the details and we will tell you plainly whether we are the right firm for it.</p>
+      <h2 class="contact-h2">Tell us what you need covered.</h2>
+      <p class="ac-lead">A commercial inspection program, a block of premium audits, or Southwest Florida overflow capacity. Send the details and you will get a direct answer and one point of contact for every file.</p>
       <div class="crows">
-        <div class="crow"><span class="text-muted">General</span><a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a></div>
+        <div class="crow"><span class="text-muted">General &amp; Assignments</span><a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a></div>
         <div class="crow"><span class="text-muted">Phone</span><span>Office <a href="tel:+18634446700">(863) 444-6700</a> &middot; Callback <a href="tel:+18636331078">(863) 633-1078</a></span></div>
-        <div class="crow"><span class="text-muted">Based</span><span>Florida</span></div>
+        <div class="crow"><span class="text-muted">Headquarters</span><span>Southwest Florida (Onsite SWFL &middot; Remote Audits Nationwide)</span></div>
       </div>
     </div>
     <form class="blueprint intake" action="https://formsubmit.co/office@atlascrestllc.com" method="POST" data-aud-form>
@@ -589,25 +350,24 @@
         <label id="aud-label">I am contacting you as</label>
         <div class="ac-seg aud-seg" role="radiogroup" aria-labelledby="aud-label">
           <label><input type="radio" name="audience" value="0" checked>Carrier or MGA</label>
-          <label><input type="radio" name="audience" value="1">A business</label>
-          <label><input type="radio" name="audience" value="2">An inspector</label>
+          <label><input type="radio" name="audience" value="1">Vendor Network</label>
+          <label><input type="radio" name="audience" value="2">Inspector / Auditor</label>
         </div>
       </div>
       <div class="form-2col">
         <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" name="name" autocomplete="name" placeholder="Full name" required></div>
-        <div class="field"><label for="f-company">Company</label><input class="input" id="f-company" name="company" autocomplete="organization" placeholder="Organization"></div>
+        <div class="field"><label for="f-company">Company</label><input class="input" id="f-company" name="company" autocomplete="organization" placeholder="Carrier, MGA, or firm"></div>
       </div>
       <div class="form-2col">
         <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required></div>
         <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input class="input" id="f-phone" type="tel" name="phone" autocomplete="tel" placeholder="(000) 000-0000"></div>
       </div>
       <div class="field">
-        <label for="f-message" data-aud-swap data-aud-0="Lines and volume you need covered" data-aud-1="What you need handled" data-aud-2="Your experience and territory">Lines and volume you need covered</label>
-        <textarea class="input" id="f-message" name="message" required data-aud-placeholder data-aud-0="e.g. WC and GL premium audits, 20–30 per month, Florida" data-aud-1="e.g. 14 active subs, audit scheduled in October" data-aud-2="e.g. 6 years property and loss control, your territory, E&amp;O current" placeholder="e.g. WC and GL premium audits, 20–30 per month, Florida"></textarea>
+        <label for="f-message" data-aud-swap data-aud-0="Lines, volume, and territory you need covered" data-aud-1="Program details and monthly volume" data-aud-2="Your inspection or audit experience and territory">Lines, volume, and territory you need covered</label>
+        <textarea class="input" id="f-message" name="message" required data-aud-placeholder data-aud-0="e.g. Commercial loss control &amp; WC/GL premium audits, 20–40/month, Southwest Florida" data-aud-1="e.g. Overflow inspections in Charlotte, Lee, Sarasota, or Collier County" data-aud-2="e.g. Commercial property/loss control inspector in Southwest Florida, current COI" placeholder="e.g. Commercial loss control &amp; WC/GL premium audits, 20–40/month, Southwest Florida"></textarea>
       </div>
-      <button class="btn btn-primary blueprint" type="submit"><span data-aud-swap data-aud-0="Send inquiry" data-aud-1="Request a review" data-aud-2="Apply to the network">Send inquiry</span><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></button>
-      <p class="form-note">We use what you send only to answer you. Our form-relay provider processes it solely to deliver it to Atlas Crest. See our <a href="/privacy.html">Privacy Policy</a>.</p>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <button class="btn btn-primary" type="submit"><span data-aud-swap data-aud-0="Send assignment inquiry" data-aud-1="Discuss vendor capacity" data-aud-2="Send network inquiry">Send assignment inquiry</span></button>
+      <p class="form-note">We use what you send only to answer you. See our <a href="/privacy.html">Privacy Policy</a>. Looking to apply directly? Use our <a href="/apply.html">Application Page</a>.</p>
     </form>
   </div>
 </section>
@@ -617,39 +377,39 @@
 <footer class="ac-footer">
   <div class="ac-footer-grid">
     <div>
-      <div class="ac-footer-mark blueprint"><img src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+      <div class="ac-footer-mark"><img src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC"></div>
       <div class="ac-footer-brand">ATLAS CREST LLC</div>
-      <p class="ac-footer-blurb">Insurance services on the records side of risk — premium audits, field inspections, and subcontractor compliance. Onsite and remote.</p>
+      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and premium audits for carriers and MGAs. Based in Southwest Florida &mdash; one point of contact for every file.</p>
     </div>
     <div class="ac-footer-col">
-      <div class="ac-footer-head">For carriers</div>
-      <a href="/field-services.html#audits">Premium audits</a>
+      <div class="ac-footer-head">Carrier Services</div>
       <a href="/field-services.html#loss-control">Loss control surveys</a>
-      <a href="/field-services.html#property">Property inspections</a>
+      <a href="/field-services.html#property">Commercial property &amp; COPE</a>
+      <a href="/field-services.html#audits">Premium audits (WC &amp; GL)</a>
     </div>
     <div class="ac-footer-col">
-      <div class="ac-footer-head">For businesses</div>
-      <a href="/business-services.html#coi">Certificate tracking</a>
-      <a href="/business-services.html#audit-prep">Audit preparation</a>
-      <a href="/coverage.html">Coverage area</a>
+      <div class="ac-footer-head">Coverage &amp; Network</div>
+      <a href="/coverage.html">Coverage &amp; capacity</a>
+      <a href="/network.html">Field inspector network</a>
+      <a href="/careers.html">Careers &amp; open roles</a>
+      <a href="/apply.html">Apply now</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Firm</div>
-      <a href="/about.html">About</a>
-      <a href="/careers.html">Careers</a>
+      <a href="/about.html">About Atlas Crest</a>
       <a href="/contact.html">Contact</a>
       <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
       <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Portal Login</a>
     </div>
   </div>
   <div class="ac-footer-legal">
-    <span>Atlas Crest LLC · Florida</span>
+    <span>Atlas Crest LLC &middot; Southwest Florida</span>
     <div class="ac-footer-legal-links">
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
       <a href="/privacy.html#cookies">Cookies</a>
       <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
-      <span>© 2026 Atlas Crest LLC</span>
+      <span>&copy; 2026 Atlas Crest LLC</span>
     </div>
   </div>
 </footer>
