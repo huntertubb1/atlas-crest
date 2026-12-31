@@ -19,10 +19,7 @@
 <meta property="og:image:alt" content="Atlas Crest LLC">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/atlas-crest-shield.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=1">
+<link rel="stylesheet" href="/css/site.css?v=2">
 <style>
 /* ── Inspector Network page ─────────────────────────────────────── */
 .nw-wrap { max-width: 1280px; margin: 0 auto; }
@@ -197,23 +194,23 @@
   </a>
   <nav class="ac-nav" aria-label="Primary">
     <a href="/field-services.html">Field Services</a>
-    <a href="/business-services.html">Business Services</a>
     <a href="/coverage.html">Coverage</a>
+    <a href="/network.html">Field Network</a>
     <a href="/about.html">About</a>
-    <a href="/careers.html">Careers</a>
-  <a href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+    <a href="/careers.html" aria-current="page">Careers</a>
+    <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
   </nav>
-  <a class="btn btn-primary blueprint" href="/contact.html">Contact us<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a>
+  <a class="btn btn-primary" href="/contact.html">Contact us</a>
   <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="ac-drawer" aria-label="Mobile">
     <a href="/">Home</a>
     <a href="/field-services.html">Field Services</a>
-    <a href="/business-services.html">Business Services</a>
     <a href="/coverage.html">Coverage</a>
+    <a href="/network.html">Field Network</a>
     <a href="/about.html">About</a>
-    <a href="/careers.html">Careers</a>
+    <a href="/careers.html" aria-current="page">Careers</a>
     <a href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-    <a class="btn btn-primary blueprint" href="/contact.html">Contact us<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a>
+    <a class="btn btn-primary" href="/contact.html">Contact us</a>
   </nav>
 </header>
 <main>
@@ -228,7 +225,7 @@
       <div class="nw-head">Jump to a form</div>
       <div class="nw-seeking-tags">
         <a class="tag tag-accent" href="#field">Field inspector, surveyor, or auditor</a>
-        <a class="tag tag-outline" href="#office">Office assistant (remote)</a>
+        <a class="tag tag-outline" href="#office">Executive Assistant / Operations Coordinator</a>
       </div>
       <p class="nw-note">Not sure? Read the <a href="/careers.html">role descriptions</a> first.</p>
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
@@ -445,8 +442,8 @@
   <section class="nw-apply" id="office">
     <div>
       <p class="ac-eyebrow">Office</p>
-      <h2 id="office-h">Office assistant (remote)</h2>
-      <p class="ac-lead">Help the owner run the office: scheduling insureds, calling and emailing, keeping case files organized, and checking work before it goes to the carrier. Remote, working in Eastern time. We confirm hours and pay with you before anyone starts.</p>
+      <h2 id="office-h">Executive Assistant / Operations Coordinator</h2>
+      <p class="ac-lead">Coordinate day-to-day operations directly with the owner: first-contact calls with insureds, scheduling weekday visits, records follow-up, keeping case files organized, and pre-submission quality checks. Remote, working in Eastern time. Hours and compensation are confirmed in writing before anyone starts.</p>
       <div class="nw-facts">
         <div class="nw-fact"><span>Where</span><span>Remote</span></div>
         <div class="nw-fact"><span>Needs</span><span>Clear phone and written English, reliable internet, a computer</span></div>
@@ -457,7 +454,7 @@
       action="https://command.atlascrestllc.com/api/public/apply" method="POST" enctype="multipart/form-data"
       data-fallback="https://formsubmit.co/office@atlascrestllc.com" style="position:relative">
       <input type="hidden" name="applying_for" value="office_assistant">
-      <input type="hidden" name="role" value="Office assistant (remote)">
+      <input type="hidden" name="role" value="Executive Assistant / Operations Coordinator">
       <label class="nw-honey" aria-hidden="true">Leave blank
         <input type="text" name="_honey" tabindex="-1" autocomplete="off">
       </label>
@@ -505,7 +502,7 @@
         <p>Do not enter a Social Security number, date of birth, driver's-license number, or banking information. Your resume is used only to review your application. See our <a href="/privacy.html">Privacy Policy</a>.</p>
       </div>
       <p class="nw-error" id="of-error" role="alert" hidden></p>
-      <p class="nw-form-help">If the form does not go through, email <a href="mailto:office@atlascrestllc.com?subject=Office%20assistant%20application">office@atlascrestllc.com</a>.</p>
+      <p class="nw-form-help">If the form does not go through, email <a href="mailto:office@atlascrestllc.com?subject=Executive%20Assistant%20Operations%20Coordinator%20application">office@atlascrestllc.com</a>.</p>
       <button class="btn btn-primary blueprint" type="submit">Send my application<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></button>
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     </form>
@@ -515,39 +512,39 @@
 <footer class="ac-footer">
   <div class="ac-footer-grid">
     <div>
-      <div class="ac-footer-mark blueprint"><img src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+      <div class="ac-footer-mark"><img src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC"></div>
       <div class="ac-footer-brand">ATLAS CREST LLC</div>
-      <p class="ac-footer-blurb">Insurance services on the records side of risk — premium audits, field inspections, and subcontractor compliance. Onsite and remote.</p>
+      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and premium audits for carriers and MGAs. Based in Southwest Florida &mdash; one point of contact for every file.</p>
     </div>
     <div class="ac-footer-col">
-      <div class="ac-footer-head">For carriers</div>
-      <a href="/field-services.html#audits">Premium audits</a>
+      <div class="ac-footer-head">Carrier Services</div>
       <a href="/field-services.html#loss-control">Loss control surveys</a>
-      <a href="/field-services.html#property">Property inspections</a>
+      <a href="/field-services.html#property">Commercial property &amp; COPE</a>
+      <a href="/field-services.html#audits">Premium audits (WC &amp; GL)</a>
     </div>
     <div class="ac-footer-col">
-      <div class="ac-footer-head">For businesses</div>
-      <a href="/business-services.html#coi">Certificate tracking</a>
-      <a href="/business-services.html#audit-prep">Audit preparation</a>
-      <a href="/coverage.html">Coverage area</a>
+      <div class="ac-footer-head">Coverage &amp; Network</div>
+      <a href="/coverage.html">Coverage &amp; capacity</a>
+      <a href="/network.html">Field inspector network</a>
+      <a href="/careers.html">Careers &amp; open roles</a>
+      <a href="/apply.html">Apply now</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Firm</div>
-      <a href="/about.html">About</a>
-      <a href="/careers.html">Careers</a>
+      <a href="/about.html">About Atlas Crest</a>
       <a href="/contact.html">Contact</a>
       <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
       <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Portal Login</a>
     </div>
   </div>
   <div class="ac-footer-legal">
-    <span>Atlas Crest LLC · Florida</span>
+    <span>Atlas Crest LLC &middot; Southwest Florida</span>
     <div class="ac-footer-legal-links">
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
       <a href="/privacy.html#cookies">Cookies</a>
       <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
-      <span>© 2026 Atlas Crest LLC</span>
+      <span>&copy; 2026 Atlas Crest LLC</span>
     </div>
   </div>
 </footer>
