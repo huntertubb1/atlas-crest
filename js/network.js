@@ -1,7 +1,7 @@
 (function () {
   var LABEL = 'Send my application';
   var MAX_RESUME = 10 * 1024 * 1024;
-  var RESUME_OK = /\.(pdf|docx|jpe?g|png)$/i;
+  var RESUME_OK = /\.(pdf|docx|jpe?g|png|webp)$/i;
 
   if (!window.fetch) return;
 
@@ -32,11 +32,16 @@
 
     function reset(button) { setButton(button, false, LABEL); }
 
-    // The live intake function may be older than this page. A plain form post does not depend on
-    // cross-origin fetch, and the intake answers it with a redirect to applied.html.
+    // Fallback native form submit if cross-origin fetch fails; resets cleanly if blocked by browser policy
     function submitNative(button) {
-      setButton(button, true, 'Trying a compatible submission method...');
+      setButton(button, true, 'Sending your application...');
       window.HTMLFormElement.prototype.submit.call(form);
+      window.setTimeout(function () {
+        if (button && button.disabled) {
+          showError('Your browser could not reach the application server. Please email office@atlascrestllc.com and mention the application page failed.');
+          reset(button);
+        }
+      }, 6000);
     }
 
     // Office form only: if the intake cannot take it, send it to the office mailbox instead.
