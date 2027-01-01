@@ -1,7 +1,6 @@
 /* Atlas Crest LLC — site interactions.
-   Three pieces of local UI state, per the design handoff: the mobile nav
-   drawer, the certificate-tracking tab strip (Home), and the audience
-   switcher + need chips (Home contact, Contact page). Nothing persisted. */
+   Local UI state: mobile nav drawer, apply track switcher, tab strips,
+   and audience switcher + need chips (Home contact, Contact page). Nothing persisted. */
 
 (function () {
   "use strict";
@@ -13,6 +12,46 @@
       var open = document.body.classList.toggle("nav-open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
     });
+  }
+
+  /* apply page track switcher — shows one track form at a time */
+  var trackRoot = document.querySelector("[data-apply-tracks]");
+  if (trackRoot) {
+    var trackBtns = document.querySelectorAll("[data-track-btn]");
+    var trackPanels = document.querySelectorAll("[data-track-panel]");
+    function activateTrack(key, scroll) {
+      var chosen = key === "office" ? "office" : "field";
+      trackBtns.forEach(function (btn) {
+        var on = btn.getAttribute("data-track-btn") === chosen;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      trackPanels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-track-panel") !== chosen;
+      });
+      if (scroll) {
+        var target = document.getElementById(chosen);
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+    trackBtns.forEach(function (btn) {
+      btn.addEventListener("click", function (ev) {
+        var key = btn.getAttribute("data-track-btn");
+        if (btn.tagName === "A") ev.preventDefault();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#" + key);
+        }
+        activateTrack(key, btn.hasAttribute("data-track-scroll"));
+      });
+    });
+    function syncFromHash() {
+      var h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+      activateTrack(h === "office" ? "office" : "field", false);
+    }
+    window.addEventListener("hashchange", syncFromHash);
+    syncFromHash();
   }
 
   /* tab strips — container: [data-tabs]; buttons: [data-tab="i"];

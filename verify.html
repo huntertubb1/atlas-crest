@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=3">
+<link rel="stylesheet" href="/css/site.css?v=4">
 </head>
 <body>
 
@@ -67,20 +67,24 @@
 
 <main>
 
-<section class="ac-band ac-band-dark on-dark">
-  <div class="ac-wrap">
-    <div class="vf-inner" data-verify aria-live="polite">
-      <p class="ac-eyebrow" style="text-align:center;margin-bottom:0">Inspector Verification</p>
-      <p style="margin:0;text-align:center;font-size:14px;color:var(--ac-dark-muted)">Atlas Crest office line: <a href="tel:+18636331078" style="color:#FFFFFF">(863) 633-1078</a> (calls only, no texting)</p>
+<section class="ac-page-hero on-dark">
+  <div class="ac-wrap ac-hero-grid">
+    <div>
+      <p class="ac-eyebrow">Inspector Verification</p>
+      <h1>Verify an Atlas Crest inspector.</h1>
+      <p class="ac-lead">Scan the QR code on an Atlas Crest field badge or enter the badge number on the right to confirm the inspector is currently active and authorized to conduct insurance inspections on our behalf.</p>
+      <p class="ac-hero-meta">Atlas Crest office line: <a href="tel:+18636331078">(863) 633-1078</a> (calls only, no texting)</p>
+    </div>
 
+    <div class="vf-inner" data-verify aria-live="polite">
       <div class="vf-card" data-state="checking">
         <p class="vf-status">Checking</p>
-        <h1>Checking the badge&hellip;</h1>
+        <h2>Checking the badge&hellip;</h2>
       </div>
 
       <noscript>
         <div class="vf-card">
-          <h1>This check needs JavaScript.</h1>
+          <h2>This check needs JavaScript.</h2>
           <p>Turn JavaScript on and reload, or call Atlas Crest at <a href="tel:+18636331078">(863) 633-1078</a> (calls only, no texting) and we will confirm the inspector by phone.</p>
         </div>
       </noscript>
@@ -90,7 +94,7 @@
         <div class="vf-person">
           <div class="vf-photo" data-slot="photo"></div>
           <div>
-            <h1 class="vf-name" data-slot="name"></h1>
+            <h2 class="vf-name" data-slot="name"></h2>
             <p class="vf-role" data-slot="role"></p>
             <p class="vf-org">Atlas Crest LLC</p>
           </div>
@@ -100,12 +104,12 @@
           <div><dt>Status</dt><dd>Authorized to inspect properties for Atlas Crest</dd></div>
           <div><dt>Checked</dt><dd><span class="vf-live" aria-hidden="true"></span><span data-slot="clock"></span></dd></div>
         </dl>
-        <a class="btn btn-primary btn-block" href="tel:+18636331078">Call to confirm &middot; (863) 633-1078 (calls only, no texting)</a>
+        <a class="btn btn-primary btn-block" href="tel:+18636331078">Call to confirm &middot; (863) 633-1078</a>
       </div>
 
       <div class="vf-card vf-card-bad" data-state="inactive" hidden>
         <p class="vf-status vf-status-bad"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>Not active</p>
-        <h1>Badge <span data-slot="badge"></span> is not active.</h1>
+        <h2>Badge <span data-slot="badge"></span> is not active.</h2>
         <div class="vf-person" data-slot="inactive-person" hidden>
           <div class="vf-photo" data-slot="photo"></div>
           <div>
@@ -115,31 +119,31 @@
           </div>
         </div>
         <p>The person with this badge is not currently authorized to inspect for Atlas Crest. Please do not grant access to the property.</p>
-        <a class="btn btn-primary btn-block" href="tel:+18636331078">Call Atlas Crest &middot; (863) 633-1078 (calls only, no texting)</a>
-        <p class="ac-form-help">If you ever feel unsafe, call 911.</p>
+        <a class="btn btn-primary btn-block" href="tel:+18636331078">Call Atlas Crest &middot; (863) 633-1078</a>
+        <p class="ac-form-help">Calls only, no texting. If you ever feel unsafe, call 911.</p>
       </div>
 
       <div class="vf-card vf-card-warn" data-state="notfound" hidden>
         <p class="vf-status vf-status-warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6v4.1M8 10.9v.6"/></svg>No match</p>
-        <h1>We cannot find badge <span data-slot="badge"></span>.</h1>
+        <h2>We cannot find badge <span data-slot="badge"></span>.</h2>
         <p>Check the number printed on the badge and try again. If the number is right, the badge is not one of ours. Call us before letting anyone onto the property.</p>
         <form action="/verify" method="get" class="field">
           <label for="vf-id-retry">Badge number</label>
           <div class="vf-form-row">
-            <input class="input" id="vf-id-retry" name="id" data-slot="input" placeholder="e.g. AC-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+            <input class="input" id="vf-id-retry" name="id" data-slot="input" placeholder="e.g. AC-1001" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
             <button class="btn btn-primary" type="submit">Check</button>
           </div>
         </form>
-        <a class="btn btn-secondary btn-block" href="tel:+18636331078">Call Atlas Crest &middot; (863) 633-1078 (calls only, no texting)</a>
+        <a class="btn btn-secondary btn-block" href="tel:+18636331078">Call Atlas Crest &middot; (863) 633-1078 (calls only)</a>
       </div>
 
       <div class="vf-card" data-state="lookup" hidden>
-        <h1>Verify an Atlas Crest inspector.</h1>
+        <h2>Enter a badge number.</h2>
         <p>Scan the QR code on the inspector's badge, or type the badge number printed on it.</p>
         <form action="/verify" method="get" class="field">
           <label for="vf-id">Badge number</label>
           <div class="vf-form-row">
-            <input class="input" id="vf-id" name="id" placeholder="e.g. AC-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+            <input class="input" id="vf-id" name="id" placeholder="e.g. AC-1001" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
             <button class="btn btn-primary" type="submit">Check</button>
           </div>
         </form>
@@ -147,10 +151,10 @@
 
       <div class="vf-card vf-card-warn" data-state="error" hidden>
         <p class="vf-status vf-status-warn">Cannot check right now</p>
-        <h1>We could not reach our records.</h1>
+        <h2>We could not reach our records.</h2>
         <p>This usually means a weak signal. Try again, or call us and we will confirm the inspector by phone.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="tel:+18636331078">Call &middot; (863) 633-1078 (calls only, no texting)</a>
+          <a class="btn btn-primary" href="tel:+18636331078">Call &middot; (863) 633-1078</a>
           <a class="btn btn-secondary" href="/verify" data-slot="retry">Try again</a>
         </div>
       </div>
@@ -206,20 +210,21 @@
   <div class="ac-wrap">
     <p class="ac-eyebrow">Questions</p>
     <h2 style="font-size:34px;margin-bottom:26px">Who to contact.</h2>
-    <div class="ac-grid-2">
-      <div class="ac-panel-dark">
+    <div class="ac-grid-2-stretch">
+      <div class="ac-panel ac-panel-accent">
         <div class="ac-panel-title">Visit or Inspector</div>
         <h3 style="font-size:24px;margin-bottom:10px">About this visit or the inspector</h3>
-        <p style="font-size:14.5px;color:var(--ac-dark-muted);margin-bottom:18px">Call or email Atlas Crest directly. We confirm who we dispatched and assist with scheduling.</p>
+        <p style="font-size:14.5px;color:var(--ac-ink-subtle);margin-bottom:18px;flex:1">Call or email Atlas Crest directly. We confirm who we dispatched and assist with scheduling. Our office line accepts calls only (no texting).</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="tel:+18636331078">(863) 633-1078 (calls only, no texting)</a>
+          <a class="btn btn-primary" href="tel:+18636331078">(863) 633-1078 (calls only)</a>
           <a class="btn btn-secondary" href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
         </div>
       </div>
-      <div class="ac-panel-dark">
+      <div class="ac-panel ac-panel-accent">
         <div class="ac-panel-title">Policy &amp; Coverage</div>
         <h3 style="font-size:24px;margin-bottom:10px">About your policy, coverage, or price</h3>
-        <p style="font-size:14.5px;color:var(--ac-dark-muted)">Contact your insurance agent or carrier. Our report is delivered to them, and they make all underwriting and pricing decisions.</p>
+        <p style="font-size:14.5px;color:var(--ac-ink-subtle);margin-bottom:18px;flex:1">Contact your insurance agent or carrier directly. Our report is delivered to them, and they make all underwriting, coverage, and pricing decisions.</p>
+        <p class="ac-form-help">Atlas Crest does not set premiums, cancel policies, or issue coverage endorsements.</p>
       </div>
     </div>
   </div>
@@ -233,17 +238,17 @@
       <div class="ac-panel">
         <div class="ac-panel-title">01 &middot; Address Bar</div>
         <h3 style="font-size:22px;margin-bottom:8px">Check atlascrestllc.com</h3>
-        <p style="font-size:14px;color:var(--ac-ink-subtle)">This page is hosted on <strong>atlascrestllc.com</strong>. If a badge QR code leads elsewhere, it is not ours.</p>
+        <p style="font-size:14.5px;color:var(--ac-ink-subtle)">This page is hosted on <strong>atlascrestllc.com</strong>. If a badge QR code leads elsewhere, it is not ours.</p>
       </div>
       <div class="ac-panel">
         <div class="ac-panel-title">02 &middot; Photo &amp; Name</div>
         <h3 style="font-size:22px;margin-bottom:8px">Match the person</h3>
-        <p style="font-size:14px;color:var(--ac-ink-subtle)">The photo and name shown above should match the person at your door. You may also request photo ID.</p>
+        <p style="font-size:14.5px;color:var(--ac-ink-subtle)">The photo and name shown above should match the person at your door. You may also request photo ID.</p>
       </div>
       <div class="ac-panel">
         <div class="ac-panel-title">03 &middot; Direct Line</div>
         <h3 style="font-size:22px;margin-bottom:8px">Call if unsure</h3>
-        <p style="font-size:14px;color:var(--ac-ink-subtle)">Call <a href="tel:+18636331078">(863) 633-1078</a> (calls only, no texting) before granting access. If you ever feel unsafe, call 911.</p>
+        <p style="font-size:14.5px;color:var(--ac-ink-subtle)">Call <a href="tel:+18636331078">(863) 633-1078</a> (calls only, no texting) before granting access. If you ever feel unsafe, call 911.</p>
       </div>
     </div>
   </div>
@@ -255,13 +260,13 @@
   <div class="ac-footer-grid">
     <div>
       <img class="ac-footer-logo" src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC">
-      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and workers' compensation and general liability premium audits for insurance carriers, MGAs, and vendor networks. Headquartered in Southwest Florida with one point of contact for every file.</p>
+      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and commercial premium audits for insurance carriers, MGAs, and vendor networks. Headquartered in Southwest Florida with one point of contact for every file.</p>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Services</div>
       <a href="/inspection-services.html">Inspection Services</a>
       <a href="/inspection-services.html#cope">Property &amp; COPE Surveys</a>
-      <a href="/premium-audits.html">Premium Audits (WC &amp; GL)</a>
+      <a href="/premium-audits.html">Premium Audits</a>
       <a href="/field-services.html">Practice Overview</a>
     </div>
     <div class="ac-footer-col">
@@ -272,14 +277,16 @@
       <a href="/apply.html">Apply Now</a>
       <a href="/verify">Verify an Inspector</a>
     </div>
-    <div class="ac-footer-col">
+    <div class="ac-footer-col ac-footer-col-firm">
       <div class="ac-footer-head">Firm</div>
-      <a href="/about.html">About Atlas Crest</a>
-      <a href="/contact.html">Contact</a>
-      <a href="tel:+18636331078">(863) 633-1078 (calls only, no texting)</a>
-      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
-      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Atlas Command Login</a>
-      <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
+      <div class="ac-footer-col ac-footer-links-2col">
+        <a href="/about.html">About Atlas Crest</a>
+        <a href="/contact.html">Contact</a>
+        <a href="tel:+18636331078">(863) 633-1078 (calls only, no texting)</a>
+        <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
+        <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Atlas Command Login</a>
+        <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
     </div>
   </div>
   <div class="ac-footer-bar">
