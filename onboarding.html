@@ -5,256 +5,128 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; form-action 'self' https://formsubmit.co https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Atlas Crest onboarding — Atlas Crest LLC</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/css/site.css">
-<style>
-.ob-wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 96px; }
-.ob-head { margin-bottom: 30px; }
-.ob-head h1 { font-size: 34px; line-height: 1.1; margin: 6px 0 12px; }
-.ob-lede { font-size: 16px; line-height: 1.6;
-  color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0; }
-.ob-panel { padding: 24px; margin-bottom: 14px; }
-.ob-panel h2 { font-size: 19px; margin: 0 0 6px; }
-.ob-panel p { font-size: 14.5px; line-height: 1.55; margin: 0 0 14px;
-  color: color-mix(in srgb, var(--color-text) 78%, transparent); }
-.ob-doc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-  padding: 14px 0; border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); }
-.ob-doc:first-of-type { border-top: 0; }
-.ob-doc-name { flex: 1 1 200px; font-size: 15px; font-weight: 600; }
-.ob-doc-note { flex: 1 1 100%; font-size: 13px; margin: 0;
-  color: color-mix(in srgb, var(--color-text) 62%, transparent); }
-.ob-state { font-family: ui-monospace, Menlo, monospace; font-size: 11px;
-  letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px;
-  background: color-mix(in srgb, var(--color-text) 8%, transparent); white-space: nowrap; }
-.ob-state.done { background: color-mix(in srgb, #2C6E4C 14%, transparent); color: #1F5738; }
-.ob-terms { padding: 15px 17px; margin: 0 0 16px;
-  border-left: 3px solid var(--color-accent-700);
-  background: color-mix(in srgb, var(--color-accent-700) 5%, transparent); }
-.ob-terms p { font-size: 12.5px; line-height: 1.55; margin: 0 0 8px; }
-.ob-terms p:last-child { margin-bottom: 0; }
-.ob-agreement { max-height: 240px; overflow-y: auto; padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent);
-  font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
-.ob-agreement h3 { font-size: 14px; margin: 14px 0 6px; }
-.ob-agreement h3:first-child { margin-top: 0; }
-.ob-agreement p { font-size: 13.5px; margin: 0 0 9px; }
-.ob-msg { padding: 12px 15px; font-size: 13.5px; line-height: 1.5; margin: 0 0 14px; }
-.ob-msg.err { border-left: 3px solid #A63A2B;
-  background: color-mix(in srgb, #A63A2B 8%, transparent); }
-.ob-msg.ok { border-left: 3px solid #2C6E4C;
-  background: color-mix(in srgb, #2C6E4C 8%, transparent); }
-.ob-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
-.ob-row .field { flex: 1 1 240px; }
-.ob-progress { border: 2px solid color-mix(in srgb, var(--color-accent-700) 25%, transparent); }
-.ob-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.ob-progress-count { font-weight: 700; color: var(--color-accent-700); white-space: nowrap; }
-.ob-progress-bar { height: 9px; overflow: hidden; border-radius: 999px;
-  background: color-mix(in srgb, var(--color-text) 10%, transparent); margin: 14px 0 18px; }
-.ob-progress-bar span { display: block; height: 100%; width: 0; background: var(--color-accent-700);
-  transition: width .2s ease; }
-.ob-steps { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
-.ob-step { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-.ob-step::before { content: ''; width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%;
-  border: 2px solid color-mix(in srgb, var(--color-text) 25%, transparent); }
-.ob-step.done::before { content: '✓'; display: grid; place-items: center; color: #fff;
-  border-color: #2C6E4C; background: #2C6E4C; font-size: 12px; font-weight: 700; }
-.ob-next { display: inline-flex; margin-top: 18px; }
-.ob-help { margin-top: 12px !important; }
-[hidden] { display: none !important; }
-</style>
+<title>Subcontractor Onboarding — Atlas Crest LLC</title>
+<meta name="description" content="Subcontractor onboarding, compliance uploads, training, and portal sign-in for Atlas Crest LLC via Atlas Command.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/atlas-crest-shield.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=3">
 </head>
 <body>
-<div class="ob-wrap">
 
-  <div class="ob-head">
-    <p class="ac-eyebrow">Atlas Crest field network</p>
-    <h1 id="ob-title">Subcontractor Onboarding &amp; Portal Login</h1>
-    <p class="ob-lede">Onboarding, document uploads (W-9, Photo ID, 1099 Agreement, COI, Payout Info), HD training videos, and live field assignments now run inside <strong>Atlas Command</strong>.</p>
-  </div>
-
-  <div class="blueprint ob-panel">
-    <h2>Sign in to Atlas Command</h2>
-    <p>Use the login email and temporary password sent by Atlas Crest LLC to access your private encrypted compliance vault, complete your required training videos, and manage your inspection schedule.</p>
-    <a class="btn btn-primary blueprint" href="https://command.atlascrestllc.com" rel="noopener">Open Atlas Command Portal &rarr;<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a>
-    <p style="margin-top:16px;font-size:13px">Haven&rsquo;t applied yet? <a href="/apply.html">Submit an application here</a> or call <a href="tel:+18634446700">(863) 444-6700</a>.</p>
-  </div>
-
-  <div id="ob-body" hidden>
-    <div class="ob-terms">
-      <p><strong>This is a roster, not a job offer.</strong> Finishing these steps puts you on
-        the Atlas Crest field roster. It is not an offer of work, and assignment volume and
-        income are not guaranteed. Every assignment states its fee before you decide whether to
-        accept it, and there is no obligation on either side.</p>
-      <p>Use this private page and its secure signing window for your documents. Do not email or text a Social Security number,
-        banking information, or an identification image.</p>
-      <p>Your documents are kept confidential and used only for eligibility, onboarding, and payment setup. See our
-        <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</p>
+<header class="ac-header">
+  <div class="ac-header-inner">
+    <a href="/" class="ac-brand">
+      <span class="ac-brand-mark"><img src="/assets/atlas-crest-shield.png" alt="Atlas Crest LLC shield"></span>
+      <span class="ac-brand-text">
+        <span class="ac-brand-name">ATLAS CREST</span>
+        <span class="ac-brand-tag">Insurance Services</span>
+      </span>
+    </a>
+    <nav class="ac-nav" aria-label="Primary">
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/premium-audits.html">Premium Audits</a>
+      <a href="/coverage.html">Coverage</a>
+      <a href="/network.html">Field Network</a>
+      <a href="/about.html">About</a>
+      <a href="/careers.html">Careers</a>
+    </nav>
+    <div class="ac-header-actions">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
     </div>
-
-    <section class="blueprint ob-panel ob-progress" aria-labelledby="ob-progress-title">
-      <div class="ob-progress-head">
-        <h2 id="ob-progress-title">Finish in a few short stages</h2>
-        <span class="ob-progress-count" id="ob-progress-count" aria-live="polite">0 of 5 complete</span>
-      </div>
-      <div class="ob-progress-bar" aria-hidden="true"><span id="ob-progress-bar"></span></div>
-      <ol class="ob-steps">
-        <li class="ob-step" data-progress-step="coverage">Choose the ZIP codes you can cover</li>
-        <li class="ob-step" data-progress-step="signatures">Sign the two quick acknowledgments</li>
-        <li class="ob-step" data-progress-step="packet">Complete and return the onboarding packet</li>
-        <li class="ob-step" data-progress-step="documents">Upload your W-9</li>
-      </ol>
-      <a class="btn btn-primary ob-next" id="ob-next" href="#ob-coverage">Start with the ZIP codes you can cover</a>
-      <p class="ob-doc-note ob-help">You can complete one stage now and return from the same email link later. Your progress is saved after each successful step.</p>
-    </section>
-
-    <section class="blueprint ob-panel" id="ob-coverage">
-      <h2>ZIP codes you can cover</h2>
-      <p>List every ZIP code you will take inspections in. Nearby suburbs belong with the main city — for example Brandon, Clearwater, and St. Petersburg all sit with Tampa Bay. Atlas uses this list to match work. It is not a login and not a job offer.</p>
-      <label for="ob-zips">Coverage ZIP codes</label>
-      <textarea class="input" id="ob-zips" rows="3" maxlength="500" placeholder="33601, 33511, 33701"></textarea>
-      <p class="ob-doc-note">Use five-digit ZIP codes, separated by commas or spaces. Include your home ZIP if you work there.</p>
-      <div class="ob-row">
-        <button class="btn btn-primary" type="button" id="ob-save-zips">Save ZIP codes</button>
-        <span class="ob-state" data-state="service_zips">Not saved</span>
-      </div>
-    </section>
-
-    <section class="blueprint ob-panel">
-      <h2>Understand the work and pass practice</h2>
-      <p><a href="/documents/atlas-field-expectations-and-practice.pdf">Download your work and practice guide (PDF)</a>. Read it alongside the complete onboarding packet supplied by Atlas.</p>
-      <p>After Atlas verifies installation on your phone, choose <strong>Start full exterior training</strong> in the app. Complete the photos, questions, measurements, and sketch, then review the saved practice with Atlas and correct any missing items.</p>
-      <p>Practice stays on your phone; it does not automatically upload to the office. Do not reset it before review. Your own login, completed practice review, certification, and all other required checks must be confirmed before paid work.</p>
-    </section>
-
-    
-
-    <section class="blueprint ob-panel" id="ob-packet">
-      <h2>Complete and return your full packet</h2>
-      <p><a href="/documents/atlas-inspector-onboarding-packet-2026-09-01.pdf" download>Download the complete fillable onboarding packet (28-page PDF)</a>.</p>
-      <ol>
-        <li>Save the PDF to your phone or computer, then open the saved file in a PDF app that supports filling and signing. If your viewer cannot save your entries, use another PDF app or print, sign and scan.</li>
-        <li>Read the whole packet. Complete the application, contractor signature and dates, confidentiality acknowledgment, screening authorization, payment setup and return checklist. Leave Company signature fields for Atlas.</li>
-        <li>Save your completed copy, reopen it to check that your entries and signatures stayed saved, and upload it below. Atlas will review and countersign the Company sections.</li>
-        <li>Upload your W-9 in its slot below, even if the W-9 is also in your packet. Driver's license and auto insurance are optional.</li>
-      </ol>
-      <p>The short agreement and field-policy acknowledgment below are additional portal records; they do not replace the full signed packet. Uploading does not mean you are approved. Ask Atlas for your countersigned copy.</p>
-      <div class="ob-doc">
-        <span class="ob-doc-name">Completed onboarding packet</span>
-        <span class="ob-state" data-state="onboarding_packet">Not uploaded</span>
-        <input type="file" data-upload="onboarding_packet" accept="application/pdf">
-        <p class="ob-doc-note">Return the complete saved PDF with your required signatures and dates. Use this secure upload for the packet; do not email completed tax, banking or identity information.</p>
-      </div>
-      <h2>Supporting documents</h2>
-      <p>PDF or a clear photo, up to 25 MB each. Uploading again replaces the previous copy.</p>
-
-      <div class="ob-doc">
-        <span class="ob-doc-name">W-9</span>
-        <span class="ob-state" data-state="w9">Not uploaded</span>
-        <input type="file" data-upload="w9" accept="application/pdf,image/jpeg,image/png,image/heic">
-        <p class="ob-doc-note">Required. Your taxpayer information as an independent contractor.</p>
-      </div>
-
-      <div class="ob-doc">
-        <span class="ob-doc-name">Auto insurance (optional)</span>
-        <span class="ob-state" data-state="insurance_certificate">Not uploaded</span>
-        <input type="file" data-upload="insurance_certificate" accept="application/pdf,image/jpeg,image/png,image/heic">
-        <p class="ob-doc-note">Optional. Atlas carries coverage for this inspection work. Upload only if Atlas asks for it on a specific assignment.</p>
-      </div>
-
-      <div class="ob-doc">
-        <span class="ob-doc-name">Driver's license (optional)</span>
-        <span class="ob-state" data-state="identity_document">Not uploaded</span>
-        <input type="file" data-upload="identity_document" accept="application/pdf,image/jpeg,image/png,image/heic">
-        <p class="ob-doc-note">Optional. Keep your own license current for driving to jobs. Atlas does not require this upload to clear you.</p>
-      </div>
-
-      <div class="ob-doc">
-        <span class="ob-doc-name">Inspector license or certification</span>
-        <span class="ob-state" data-state="license">Not uploaded</span>
-        <input type="file" data-upload="license" accept="application/pdf,image/jpeg,image/png,image/heic">
-        <p class="ob-doc-note">Only if your state or your lines require one.</p>
-      </div>
-    </section>
-
-    <section class="blueprint ob-panel" id="ob-signatures">
-      <h2>Subcontractor agreement</h2>
-      <p>Read this in full. Typing your legal name records your signature against this exact
-        text, and you can ask us for a copy at any time.</p>
-
-      <div class="ob-agreement" id="ob-agreement-text">
-        <h3>1. Relationship</h3>
-        <p>You are an independent contractor, not an employee of Atlas Crest LLC. You control how
-          and when you perform accepted work, you supply your own vehicle, phone, and equipment,
-          and you are responsible for your own taxes, insurance, and any assistants you engage.</p>
-        <h3>2. No guarantee of work</h3>
-        <p>Being on the Atlas Crest roster is not an offer of work and does not guarantee any
-          volume of assignments or any level of income. Atlas Crest is under no obligation to
-          offer you work, and you are under no obligation to accept any assignment offered. Each
-          assignment states its fee before you decide.</p>
-        <h3>3. Assignment fees</h3>
-        <p>You are paid the fee stated on each assignment you accept and complete to the standard
-          described in it. Fees for additional or revisited work are agreed in writing before that
-          work begins.</p>
-        <h3>4. Confidentiality and privacy</h3>
-        <p>Property information, insured information, photographs, and client materials you
-          receive or create are confidential and belong to Atlas Crest and its clients. You may
-          use them only to complete the assignment. You will not retain, publish, or share them,
-          and you will delete local copies once Atlas Crest confirms upload and review.</p>
-        <h3>5. Conduct on site</h3>
-        <p>You will identify yourself accurately, enter only what the assignment authorizes, and
-          photograph only what the assignment requires. You will not photograph people,
-          documents, plates, or interiors that the assignment does not call for.</p>
-        <h3>6. Accuracy</h3>
-        <p>You will record only what you actually observed and measured. You will not fabricate,
-          reuse, or alter an observation, a photograph, a measurement, or a location.</p>
-        <h3>7. Screening</h3>
-        <p>Assignments are contingent on a background check and identity verification acceptable
-          to Atlas Crest and its clients, and on those remaining current.</p>
-        <h3>8. Ending the arrangement</h3>
-        <p>Either party may end this arrangement at any time, with or without reason. Work you
-          have already completed and delivered is still paid. Your confidentiality obligations
-          continue afterward.</p>
-      </div>
-
-      <div class="ob-row">
-        <div class="field">
-          <label for="ob-sign-name">Type your full legal name to sign</label>
-          <input class="input" id="ob-sign-name" type="text" maxlength="120"
-            autocomplete="name" placeholder="As it appears on your W-9">
-        </div>
-        <button class="btn btn-primary" type="button" id="ob-sign">Sign agreement</button>
-      </div>
-      <p class="ob-doc-note" style="margin-top:10px">
-        <span class="ob-state" data-state="subcontractor_agreement">Not signed</span>
-      </p>
-    </section>
-
-    <section class="blueprint ob-panel">
-      <h2>Field policy</h2>
-      <p id="ob-policy-text">The rules that apply on every assignment: confirm the address before capturing
-        anything, complete every required question and photograph, never fabricate a location,
-        and never delete local evidence until Atlas Crest confirms upload and review.</p>
-      <div class="ob-row">
-        <div class="field">
-          <label for="ob-policy-name">Type your full legal name to acknowledge</label>
-          <input class="input" id="ob-policy-name" type="text" maxlength="120" autocomplete="name">
-        </div>
-        <button class="btn btn-primary" type="button" id="ob-policy">Acknowledge policy</button>
-      </div>
-      <p class="ob-doc-note" style="margin-top:10px">
-        <span class="ob-state" data-state="field_policy">Not acknowledged</span>
-      </p>
-    </section>
-
-    <p class="ob-doc-note">
-      Questions? <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
-      or call our office at <a href="tel:+18634446700">(863) 444-6700</a> or our callback line at <a href="tel:+18636331078">(863) 633-1078</a>.
-      &middot; <a href="/privacy.html">Privacy</a>
-      &middot; <a href="/terms.html">Terms</a>
-      &middot; <a href="/privacy.html#cookies">Cookies</a>
-    </p>
+    <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
-</div>
+  <nav class="ac-drawer" aria-label="Mobile">
+    <a href="/">Home</a>
+    <a href="/inspection-services.html">Inspection Services</a>
+    <a href="/premium-audits.html">Premium Audits</a>
+    <a href="/coverage.html">Coverage</a>
+    <a href="/network.html">Field Network</a>
+    <a href="/about.html">About</a>
+    <a href="/careers.html">Careers</a>
+    <div class="ac-drawer-cta">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="ac-page-hero on-dark">
+  <div class="ac-wrap">
+    <p class="ac-eyebrow">Atlas Crest Field Network</p>
+    <h1>Subcontractor Onboarding &amp; Portal Login</h1>
+    <p class="ac-lead">Onboarding, compliance document uploads (W-9, Photo ID, 1099 Agreement, COI, Payout Info), training modules, and live field assignments now run directly inside Atlas Command.</p>
+  </div>
+</section>
+
+<section class="ac-band ac-band-canvas">
+  <div class="ac-wrap">
+    <div class="ac-narrow">
+      <div class="ac-panel ac-panel-navy">
+        <div class="ac-panel-title">Atlas Command Portal</div>
+        <h2 style="font-size:30px;margin-bottom:12px">Sign in to complete onboarding</h2>
+        <p style="font-size:15px;color:var(--ac-ink-subtle);margin-bottom:22px">Use the email and temporary credentials sent by Atlas Crest LLC to access your private encrypted compliance vault, complete required training, and manage your assigned inspections.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+          <a class="btn btn-primary" href="https://command.atlascrestllc.com" rel="noopener">Open Atlas Command Portal &rarr;</a>
+          <a class="btn btn-secondary" href="/documents/atlas-field-expectations-and-practice.pdf">Work &amp; practice guide (PDF)</a>
+        </div>
+        <p class="ac-form-help">Have not applied yet? <a href="/apply.html">Submit an application here</a>. Questions: <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a> or <a href="tel:+18634446700">(863) 444-6700</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ac-footer">
+  <div class="ac-footer-grid">
+    <div>
+      <img class="ac-footer-logo" src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC">
+      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and workers' compensation and general liability premium audits for insurance carriers, MGAs, and vendor networks. Headquartered in Southwest Florida with one point of contact for every file.</p>
+    </div>
+    <div class="ac-footer-col">
+      <div class="ac-footer-head">Services</div>
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/inspection-services.html#cope">Property &amp; COPE Surveys</a>
+      <a href="/premium-audits.html">Premium Audits (WC &amp; GL)</a>
+      <a href="/field-services.html">Practice Overview</a>
+    </div>
+    <div class="ac-footer-col">
+      <div class="ac-footer-head">Coverage &amp; Network</div>
+      <a href="/coverage.html">Coverage &amp; Capacity</a>
+      <a href="/network.html">Field Inspector Network</a>
+      <a href="/careers.html">Careers &amp; Open Roles</a>
+      <a href="/apply.html">Apply Now</a>
+      <a href="/verify">Verify an Inspector</a>
+    </div>
+    <div class="ac-footer-col">
+      <div class="ac-footer-head">Firm</div>
+      <a href="/about.html">About Atlas Crest</a>
+      <a href="/contact.html">Contact</a>
+      <a href="tel:+18634446700">(863) 444-6700</a>
+      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
+      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Atlas Command Login</a>
+      <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <div class="ac-footer-bar">
+    <div class="ac-footer-legal">
+      <span>Atlas Crest LLC &middot; Southwest Florida</span>
+      <div class="ac-footer-legal-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/privacy.html#cookies">Cookies</a>
+        <span>&copy; 2026 Atlas Crest LLC</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
 </body>
 </html>

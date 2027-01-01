@@ -8,352 +8,236 @@
 <title>Verify an Inspector — Atlas Crest LLC</title>
 <meta name="description" content="Check that the person wearing an Atlas Crest badge is an active inspector, and see what happens during an insurance property inspection.">
 <link rel="canonical" href="https://atlascrestllc.com/verify">
-<link rel="icon" type="image/png" href="/assets/atlas-crest-shield.png">
-<link rel="stylesheet" href="/css/site.css?v=2">
-<style>
-/* ── Verify page — inspector badge QR codes land here ─────────────── */
-:root {
-  --vf-ok: #2d7a4c;
-  --vf-bad: #b3261e;
-  --vf-warn: #7a5200;
-}
-.vf-wrap { max-width: 880px; margin: 0 auto; }
-
-/* result band */
-.vf-band { padding: 40px var(--pad-x) 48px; }
-.vf-band-inner { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-.vf-card {
-  background: var(--color-bg); color: var(--color-text);
-  padding: 26px; display: flex; flex-direction: column; gap: 16px;
-}
-.vf-card p { font-size: 15px; line-height: 1.6; }
-.vf-status {
-  display: inline-flex; align-self: flex-start; align-items: center; gap: 8px;
-  font: 600 12px/1 var(--font-heading); letter-spacing: .12em; text-transform: uppercase;
-  padding: 8px 11px; color: var(--color-accent-700);
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-}
-.vf-status svg { width: 14px; height: 14px; flex: none; }
-.vf-status-ok   { color: var(--vf-ok);   background: color-mix(in srgb, var(--vf-ok) 12%, transparent); }
-.vf-status-bad  { color: var(--vf-bad);  background: color-mix(in srgb, var(--vf-bad) 11%, transparent); }
-.vf-status-warn { color: var(--vf-warn); background: color-mix(in srgb, #c98a00 16%, transparent); }
-.vf-card-bad  { box-shadow: inset 0 4px 0 var(--vf-bad); }
-.vf-card-warn { box-shadow: inset 0 4px 0 #c98a00; }
-.vf-card-ok   { box-shadow: inset 0 4px 0 var(--vf-ok); }
-.vf-title { font-size: 30px; line-height: 1.08; }
-
-.vf-person { display: flex; gap: 18px; align-items: center; }
-.vf-photo {
-  width: 120px; height: 144px; flex: none; overflow: hidden;
-  background: var(--ac-field); color: var(--ac-field-ink);
-  display: grid; place-items: center;
-  font: 600 36px/1 var(--font-heading); letter-spacing: .04em;
-}
-.vf-photo img { width: 100%; height: 100%; object-fit: cover; }
-.vf-photo.has-photo { background: var(--color-surface); }
-.vf-name { font-size: 34px; line-height: 1.02; }
-.vf-role { font-size: 15px; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin-top: 6px; }
-.vf-org {
-  font: 600 11px/1 var(--font-heading); letter-spacing: .15em; text-transform: uppercase;
-  color: var(--color-accent-700); margin-top: 10px;
-}
-
-.vf-facts { margin: 0; border-top: 1px solid var(--color-divider); }
-.vf-facts > div {
-  display: grid; grid-template-columns: 86px 1fr; gap: 12px; align-items: baseline;
-  padding: 11px 0; border-bottom: 1px solid var(--color-divider); font-size: 14.5px;
-}
-.vf-facts dt {
-  font: 600 11px/1 var(--font-heading); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--color-muted);
-}
-.vf-facts dd { margin: 0; }
-.vf-badge-no { font: 600 18px/1 var(--font-heading); letter-spacing: .06em; }
-.vf-live {
-  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--vf-ok); margin-right: 8px; vertical-align: 1px;
-  animation: vf-pulse 1.6s ease-in-out infinite;
-}
-@keyframes vf-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
-@media (prefers-reduced-motion: reduce) { .vf-live { animation: none; } }
-
-.vf-call { font-size: 16px; padding: 14px 18px; }
-/* the result cards are light panels inside the dark band, so undo .on-dark button colours */
-.vf-card .btn-secondary { color: var(--color-text); border-color: var(--color-divider); }
-.vf-card .btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-.vf-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.vf-small { font-size: 13.5px !important; color: var(--color-muted); }
-.vf-note { font-size: 14.5px; line-height: 1.55; color: color-mix(in srgb, var(--ac-field-ink) 84%, transparent); }
-
-.vf-form label { display: block; font-size: 12px; margin-bottom: 6px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
-.vf-form-row { display: flex; gap: 8px; }
-.vf-form .input { font-size: 17px; letter-spacing: .04em; text-transform: uppercase; min-height: 46px; }
-.vf-form .input::placeholder { text-transform: none; letter-spacing: 0; }
-.vf-form .btn { flex: none; min-width: 96px; font-size: 15px; }
-
-/* explainer sections */
-.vf-section { padding: 56px var(--pad-x); border-bottom: 1px solid var(--color-divider); }
-.vf-section .ac-eyebrow { margin-bottom: 14px; }
-.vf-section h2 { font-size: 36px; line-height: 1.06; margin: 0 0 16px; max-width: 22ch; }
-.vf-body { font-size: 16.5px; line-height: 1.66; max-width: 62ch; margin: 0 0 14px; }
-.vf-body:last-child { margin-bottom: 0; }
-
-.vf-steps { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--color-divider); }
-.vf-steps li {
-  display: grid; grid-template-columns: 58px 1fr; gap: 14px;
-  padding: 18px 0; border-bottom: 1px solid var(--color-divider);
-}
-.vf-step-no { font: 600 24px/1.1 var(--font-heading); color: var(--color-accent); }
-.vf-steps h3 { font-size: 21px; margin: 0 0 4px; }
-.vf-steps p { font-size: 15.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 82%, transparent); }
-.vf-aside { margin-top: 18px; font-size: 14px; color: var(--color-muted); }
-
-.vf-never { list-style: none; margin: 22px 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
-.vf-never li {
-  display: grid; grid-template-columns: 24px 1fr; gap: 10px;
-  padding: 14px 0; border-bottom: 1px solid var(--color-divider);
-  font-size: 15.5px; line-height: 1.55;
-}
-.vf-never svg { width: 16px; height: 16px; margin-top: 4px; color: var(--vf-bad); }
-.vf-never strong { font-weight: 700; }
-
-.vf-q { padding: 56px var(--pad-x); }
-.vf-q h2 { font-size: 36px; line-height: 1.06; margin: 0 0 28px; }
-.vf-q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.vf-q-card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.vf-q-card h3 { font-size: 22px; }
-.vf-q-card p { font-size: 15.5px; line-height: 1.6; color: color-mix(in srgb, var(--ac-field-ink) 84%, transparent); }
-.vf-q-card .vf-actions { margin-top: 4px; }
-.vf-q-card a:not(.btn) { color: var(--color-accent-300); }
-
-.vf-safe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 26px; }
-.vf-safe h3 { font-size: 20px; margin: 10px 0 6px; }
-.vf-safe p { font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 82%, transparent); }
-.vf-safe-no { font: 600 11px/1 var(--font-heading); letter-spacing: .14em; color: var(--color-accent-700); }
-
-@media (max-width: 900px) {
-  .vf-band { padding: 24px 20px 32px; }
-  .vf-card { padding: 20px; gap: 14px; }
-  .vf-name { font-size: 30px; }
-  .vf-title { font-size: 26px; }
-  .vf-person { gap: 16px; }
-  .vf-photo { width: 104px; height: 125px; font-size: 32px; }
-  .vf-call { width: 100%; }
-  .vf-section, .vf-q { padding: 36px 20px; }
-  .vf-section h2, .vf-q h2 { font-size: 28px; line-height: 1.08; }
-  .vf-body { font-size: 15.5px; }
-  .vf-steps li { grid-template-columns: 44px 1fr; }
-  .vf-never, .vf-q-grid, .vf-safe { grid-template-columns: 1fr; }
-  .vf-safe { gap: 20px; }
-  .vf-q-card { padding: 20px; }
-}
-</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas Crest LLC">
+<meta property="og:title" content="Verify an Inspector — Atlas Crest LLC">
+<meta property="og:description" content="Check that the person wearing an Atlas Crest badge is an active inspector, and see what happens during an insurance property inspection.">
+<meta property="og:url" content="https://atlascrestllc.com/verify">
+<meta property="og:image" content="https://atlascrestllc.com/assets/og-share-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atlas Crest LLC">
+<meta name="twitter:card" content="summary_large_image">
 <noscript><style>.vf-card[data-state="checking"] { display: none; }</style></noscript>
+<link rel="icon" type="image/png" href="/assets/atlas-crest-shield.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=3">
 </head>
 <body>
 
 <header class="ac-header">
-  <a href="/" class="ac-brand">
-    <span class="ac-brand-tile"><img src="/assets/atlas-crest-shield.png" alt="Atlas Crest shield"></span>
-    <span>
-      <span class="ac-brand-name" style="display:block">ATLAS CREST</span>
-      <span class="ac-brand-tag" style="display:block">Insurance Services</span>
-    </span>
-  </a>
-  <nav class="ac-nav" aria-label="Primary">
-    <a href="/field-services.html">Field Services</a>
-    <a href="/coverage.html">Coverage</a>
-    <a href="/network.html">Field Network</a>
-    <a href="/about.html">About</a>
-    <a href="/careers.html">Careers</a>
-    <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-  </nav>
-  <a class="btn btn-primary" href="/contact.html">Contact us</a>
-  <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="ac-header-inner">
+    <a href="/" class="ac-brand">
+      <span class="ac-brand-mark"><img src="/assets/atlas-crest-shield.png" alt="Atlas Crest LLC shield"></span>
+      <span class="ac-brand-text">
+        <span class="ac-brand-name">ATLAS CREST</span>
+        <span class="ac-brand-tag">Insurance Services</span>
+      </span>
+    </a>
+    <nav class="ac-nav" aria-label="Primary">
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/premium-audits.html">Premium Audits</a>
+      <a href="/coverage.html">Coverage</a>
+      <a href="/network.html">Field Network</a>
+      <a href="/about.html">About</a>
+      <a href="/careers.html">Careers</a>
+    </nav>
+    <div class="ac-header-actions">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
+    </div>
+    <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
   <nav class="ac-drawer" aria-label="Mobile">
     <a href="/">Home</a>
-    <a href="/field-services.html">Field Services</a>
+    <a href="/inspection-services.html">Inspection Services</a>
+    <a href="/premium-audits.html">Premium Audits</a>
     <a href="/coverage.html">Coverage</a>
     <a href="/network.html">Field Network</a>
     <a href="/about.html">About</a>
     <a href="/careers.html">Careers</a>
-    <a href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-    <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    <div class="ac-drawer-cta">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
+    </div>
   </nav>
 </header>
 
 <main>
 
-<!-- Badge result. js/verify.js reads ?id=, looks it up in /assets/inspectors/badges.json,
-     and un-hides exactly one [data-state] card. Copy lives here, not in the script. -->
-<section class="vf-band ac-field-section on-dark">
-  <div class="vf-band-inner" data-verify aria-live="polite">
-    <p class="ac-eyebrow">Inspector verification</p>
-    <p class="vf-callback-note" style="margin:0;text-align:center">Atlas Crest may call you back from <a href="tel:+18636331078" style="color:inherit">(863) 633-1078</a>. Our office line is <a href="tel:+18634446700" style="color:inherit">(863) 444-6700</a>.</p>
+<section class="ac-band ac-band-dark on-dark">
+  <div class="ac-wrap">
+    <div class="vf-inner" data-verify aria-live="polite">
+      <p class="ac-eyebrow" style="text-align:center;margin-bottom:0">Inspector Verification</p>
+      <p style="margin:0;text-align:center;font-size:14px;color:var(--ac-dark-muted)">Atlas Crest office line: <a href="tel:+18634446700" style="color:#FFFFFF">(863) 444-6700</a></p>
 
-    <div class="vf-card blueprint" data-state="checking">
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="vf-status">Checking</p>
-      <h1 class="vf-title">Checking the badge…</h1>
-    </div>
-
-    <noscript>
-      <div class="vf-card blueprint">
-        <h1 class="vf-title">This check needs JavaScript.</h1>
-        <p>Turn JavaScript on and reload, or call Atlas Crest at <a href="tel:+18634446700">(863) 444-6700</a> and we'll confirm the inspector by phone.</p>
+      <div class="vf-card" data-state="checking">
+        <p class="vf-status">Checking</p>
+        <h1>Checking the badge&hellip;</h1>
       </div>
-    </noscript>
 
-    <div class="vf-card vf-card-ok blueprint" data-state="active" hidden>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="vf-status vf-status-ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Active inspector</p>
-      <div class="vf-person">
-        <div class="vf-photo" data-slot="photo"></div>
-        <div>
-          <h1 class="vf-name" data-slot="name"></h1>
-          <p class="vf-role" data-slot="role"></p>
-          <p class="vf-org">Atlas Crest LLC</p>
+      <noscript>
+        <div class="vf-card">
+          <h1>This check needs JavaScript.</h1>
+          <p>Turn JavaScript on and reload, or call Atlas Crest at <a href="tel:+18634446700">(863) 444-6700</a> and we will confirm the inspector by phone.</p>
+        </div>
+      </noscript>
+
+      <div class="vf-card vf-card-ok" data-state="active" hidden>
+        <p class="vf-status vf-status-ok"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Active inspector</p>
+        <div class="vf-person">
+          <div class="vf-photo" data-slot="photo"></div>
+          <div>
+            <h1 class="vf-name" data-slot="name"></h1>
+            <p class="vf-role" data-slot="role"></p>
+            <p class="vf-org">Atlas Crest LLC</p>
+          </div>
+        </div>
+        <dl class="vf-facts">
+          <div><dt>Badge</dt><dd class="vf-badge-no" data-slot="badge"></dd></div>
+          <div><dt>Status</dt><dd>Authorized to inspect properties for Atlas Crest</dd></div>
+          <div><dt>Checked</dt><dd><span class="vf-live" aria-hidden="true"></span><span data-slot="clock"></span></dd></div>
+        </dl>
+        <a class="btn btn-primary btn-block" href="tel:+18634446700">Call to confirm &middot; (863) 444-6700</a>
+      </div>
+
+      <div class="vf-card vf-card-bad" data-state="inactive" hidden>
+        <p class="vf-status vf-status-bad"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>Not active</p>
+        <h1>Badge <span data-slot="badge"></span> is not active.</h1>
+        <p>The person with this badge is not currently authorized to inspect for Atlas Crest. Please do not grant access to the property.</p>
+        <a class="btn btn-primary btn-block" href="tel:+18634446700">Call Atlas Crest &middot; (863) 444-6700</a>
+        <p class="ac-form-help">If you ever feel unsafe, call 911.</p>
+      </div>
+
+      <div class="vf-card vf-card-warn" data-state="notfound" hidden>
+        <p class="vf-status vf-status-warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6v4.1M8 10.9v.6"/></svg>No match</p>
+        <h1>We cannot find badge <span data-slot="badge"></span>.</h1>
+        <p>Check the number printed on the badge and try again. If the number is right, the badge is not one of ours. Call us before letting anyone onto the property.</p>
+        <form action="/verify" method="get" class="field">
+          <label for="vf-id-retry">Badge number</label>
+          <div class="vf-form-row">
+            <input class="input" id="vf-id-retry" name="id" data-slot="input" placeholder="e.g. AC-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+            <button class="btn btn-primary" type="submit">Check</button>
+          </div>
+        </form>
+        <a class="btn btn-secondary btn-block" href="tel:+18634446700">Call Atlas Crest &middot; (863) 444-6700</a>
+      </div>
+
+      <div class="vf-card" data-state="lookup" hidden>
+        <h1>Verify an Atlas Crest inspector.</h1>
+        <p>Scan the QR code on the inspector's badge, or type the badge number printed on it.</p>
+        <form action="/verify" method="get" class="field">
+          <label for="vf-id">Badge number</label>
+          <div class="vf-form-row">
+            <input class="input" id="vf-id" name="id" placeholder="e.g. AC-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+            <button class="btn btn-primary" type="submit">Check</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="vf-card vf-card-warn" data-state="error" hidden>
+        <p class="vf-status vf-status-warn">Cannot check right now</p>
+        <h1>We could not reach our records.</h1>
+        <p>This usually means a weak signal. Try again, or call us and we will confirm the inspector by phone.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="tel:+18634446700">Call &middot; (863) 444-6700</a>
+          <a class="btn btn-secondary" href="/verify" data-slot="retry">Try again</a>
         </div>
       </div>
-      <dl class="vf-facts">
-        <div><dt>Badge</dt><dd class="vf-badge-no" data-slot="badge"></dd></div>
-        <div><dt>Status</dt><dd>Authorized to inspect properties for Atlas Crest</dd></div>
-        <div><dt>Checked</dt><dd><span class="vf-live" aria-hidden="true"></span><span data-slot="clock"></span></dd></div>
-      </dl>
-      <a class="btn btn-primary vf-call" href="tel:+18634446700">Call to confirm · (863) 444-6700</a>
-    </div>
 
-    <div class="vf-card vf-card-bad blueprint" data-state="inactive" hidden>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="vf-status vf-status-bad"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>Not active</p>
-      <h1 class="vf-title">Badge <span data-slot="badge"></span> is not active.</h1>
-      <p>The person with this badge is not currently authorized to inspect for Atlas Crest. Please don't let them onto the property.</p>
-      <a class="btn btn-primary vf-call" href="tel:+18634446700">Call Atlas Crest · (863) 444-6700</a>
-      <p class="vf-small">If you ever feel unsafe, call 911.</p>
+      <p class="vf-note" data-slot="note" hidden></p>
     </div>
-
-    <div class="vf-card vf-card-warn blueprint" data-state="notfound" hidden>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="vf-status vf-status-warn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6v4.1M8 10.9v.6"/></svg>No match</p>
-      <h1 class="vf-title">We can't find badge <span data-slot="badge"></span>.</h1>
-      <p>Check the number printed on the badge and try again. If the number is right, the badge isn't one of ours. Call us before letting anyone onto the property.</p>
-      <form class="vf-form" action="/verify" method="get">
-        <label for="vf-id-retry">Badge number</label>
-        <div class="vf-form-row">
-          <input class="input" id="vf-id-retry" name="id" data-slot="input" placeholder="e.g. AC-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
-          <button class="btn btn-primary" type="submit">Check</button>
-        </div>
-      </form>
-      <a class="btn btn-secondary" href="tel:+18634446700">Call Atlas Crest · (863) 444-6700</a>
-    </div>
-
-    <div class="vf-card blueprint" data-state="lookup" hidden>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h1 class="vf-title">Verify an Atlas Crest inspector.</h1>
-      <p>Scan the QR code on the inspector's badge, or type the badge number printed on it.</p>
-      <form class="vf-form" action="/verify" method="get">
-        <label for="vf-id">Badge number</label>
-        <div class="vf-form-row">
-          <input class="input" id="vf-id" name="id" placeholder="e.g. AC-1234" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
-          <button class="btn btn-primary" type="submit">Check</button>
-        </div>
-      </form>
-    </div>
-
-    <div class="vf-card vf-card-warn blueprint" data-state="error" hidden>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="vf-status vf-status-warn">Can't check right now</p>
-      <h1 class="vf-title">We couldn't reach our records.</h1>
-      <p>This usually means a weak signal. Try again, or call us and we'll confirm the inspector by phone.</p>
-      <div class="vf-actions">
-        <a class="btn btn-primary" href="tel:+18634446700">Call · (863) 444-6700</a>
-        <a class="btn btn-secondary" href="/verify" data-slot="retry">Try again</a>
-      </div>
-    </div>
-
-    <p class="vf-note" data-slot="note" hidden></p>
   </div>
 </section>
 
-<section class="vf-section" id="why">
-  <div class="vf-wrap">
-    <p class="ac-eyebrow">Why we're here</p>
-    <h2>An insurance company asked for this inspection.</h2>
-    <p class="vf-body">When an insurance company writes or renews a policy on a property, it often sends an independent inspector to document it. Insurers hire inspection firms like Atlas Crest to do that work. The insurance company uses our report to confirm what it is insuring: the size and condition of the building, the roof, and features like pools and sheds.</p>
-    <p class="vf-body">It's routine, and it's already paid for. There is never a charge to the property owner.</p>
+<section class="ac-band ac-band-white" id="why">
+  <div class="ac-wrap ac-prose">
+    <p class="ac-eyebrow">Why we are here</p>
+    <h2 style="font-size:34px;margin-top:0">An insurance company requested this inspection.</h2>
+    <p>When an insurance company writes or renews a policy on a property, it often sends an independent inspector to document it. Insurers hire inspection firms like Atlas Crest to confirm what is insured: the size and condition of the building, roof, and site features.</p>
+    <p>It is routine and already paid for by the insurer. There is never a charge to the property owner.</p>
   </div>
 </section>
 
-<section class="vf-section" id="visit">
-  <div class="vf-wrap">
-    <p class="ac-eyebrow">What happens</p>
-    <h2>What the inspector does.</h2>
-    <ol class="vf-steps">
-      <li><span class="vf-step-no">01</span><div><h3>Confirms the address.</h3><p>A photo of the front of the property and the house number ties the report to the right place.</p></div></li>
-      <li><span class="vf-step-no">02</span><div><h3>Photographs the outside.</h3><p>The front, sides, back, and roof, plus detached garages, sheds, pools, and other structures. Roof photos are taken from the ground, often with a camera on a pole.</p></div></li>
-      <li><span class="vf-step-no">03</span><div><h3>Measures, if the insurer asked.</h3><p>Some inspections include measuring the outside of the building to draw a simple sketch and confirm its square footage.</p></div></li>
-      <li><span class="vf-step-no">04</span><div><h3>Asks a few questions, if you're home.</h3><p>For example, how old the roof is or what has been updated. For most outside-only inspections, you don't need to be home.</p></div></li>
-      <li><span class="vf-step-no">05</span><div><h3>Goes inside only by appointment.</h3><p>If the insurance company needs an interior inspection, we schedule a time with you first.</p></div></li>
-    </ol>
-    <p class="vf-aside">Most visits take 15 to 45 minutes, depending on the size of the property and whether it needs to be measured.</p>
+<section class="ac-band ac-band-canvas" id="visit">
+  <div class="ac-wrap">
+    <div style="max-width:780px">
+      <p class="ac-eyebrow">What happens</p>
+      <h2 style="font-size:34px;margin-bottom:8px">What the inspector does.</h2>
+      <ol class="vf-steps">
+        <li><span class="vf-step-no">01</span><div><h3>Confirms the address.</h3><p>A photo of the front of the property and address number ties the report to the right location.</p></div></li>
+        <li><span class="vf-step-no">02</span><div><h3>Photographs the exterior.</h3><p>Front, sides, rear, roof, and detached structures. Roof photos are captured from the ground using an extension pole.</p></div></li>
+        <li><span class="vf-step-no">03</span><div><h3>Measures when requested.</h3><p>Some surveys include measuring the exterior perimeter to draw a sketch and confirm square footage.</p></div></li>
+        <li><span class="vf-step-no">04</span><div><h3>Asks brief factual questions.</h3><p>For example, roof age or building updates. For most exterior-only visits, you do not need to be present.</p></div></li>
+        <li><span class="vf-step-no">05</span><div><h3>Enters interiors only by appointment.</h3><p>When an insurer requires interior photos or an interview, we schedule an appointment in advance.</p></div></li>
+      </ol>
+      <p class="ac-form-help" style="margin-top:16px">Most visits take 15 to 45 minutes depending on property size and scope.</p>
+    </div>
   </div>
 </section>
 
-<section class="vf-section" id="never">
-  <div class="vf-wrap">
-    <p class="ac-eyebrow">What we never do</p>
-    <h2>An Atlas Crest inspector will never:</h2>
+<section class="ac-band ac-band-white" id="never">
+  <div class="ac-wrap">
+    <p class="ac-eyebrow">Standards</p>
+    <h2 style="font-size:34px">An Atlas Crest inspector will never:</h2>
     <ul class="vf-never">
       <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Ask you for money.</strong> The insurance company pays for the inspection.</span></li>
-      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Ask for your Social Security number</strong> or your bank or card details.</span></li>
-      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Go inside without an appointment</strong> and your permission, or force a locked gate.</span></li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Ask for your Social Security number</strong> or bank or card details.</span></li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Go inside without an appointment</strong> and permission, or force a locked gate.</span></li>
       <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Climb onto your roof.</strong> Roof photos are taken from the ground.</span></li>
       <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Sell you anything</strong> or recommend a contractor.</span></li>
-      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Decide your coverage or your price.</strong> Only your insurance company does that.</span></li>
+      <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Decide your coverage or premium.</strong> Only your insurance company does that.</span></li>
     </ul>
-    <p class="vf-body">If someone wearing an Atlas Crest badge does any of these, don't go along with it. Call us at <a href="tel:+18634446700">(863) 444-6700</a>.</p>
+    <p style="font-size:15px">If someone wearing an Atlas Crest badge does any of these, call us immediately at <a href="tel:+18634446700">(863) 444-6700</a>.</p>
   </div>
 </section>
 
-<section class="vf-q ac-field-section on-dark" id="questions">
-  <div class="vf-wrap">
+<section class="ac-band ac-band-dark on-dark" id="questions">
+  <div class="ac-wrap">
     <p class="ac-eyebrow">Questions</p>
-    <h2>Who to ask.</h2>
-    <div class="vf-q-grid">
-      <div class="vf-q-card blueprint on-dark">
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-        <h3>About this visit or the inspector</h3>
-        <p>Call or email Atlas Crest. We can confirm who we sent and help with scheduling.</p>
-        <div class="vf-actions">
+    <h2 style="font-size:34px;margin-bottom:26px">Who to contact.</h2>
+    <div class="ac-grid-2">
+      <div class="ac-panel-dark">
+        <div class="ac-panel-title">Visit or Inspector</div>
+        <h3 style="font-size:24px;margin-bottom:10px">About this visit or the inspector</h3>
+        <p style="font-size:14.5px;color:var(--ac-dark-muted);margin-bottom:18px">Call or email Atlas Crest directly. We confirm who we dispatched and assist with scheduling.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn btn-primary" href="tel:+18634446700">(863) 444-6700</a>
           <a class="btn btn-secondary" href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
         </div>
       </div>
-      <div class="vf-q-card blueprint on-dark">
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-        <h3>About your policy, coverage, or price</h3>
-        <p>Contact your insurance agent or insurance company. Our report goes to them, and they make those decisions. We can't answer questions about your policy.</p>
+      <div class="ac-panel-dark">
+        <div class="ac-panel-title">Policy &amp; Coverage</div>
+        <h3 style="font-size:24px;margin-bottom:10px">About your policy, coverage, or price</h3>
+        <p style="font-size:14.5px;color:var(--ac-dark-muted)">Contact your insurance agent or carrier. Our report is delivered to them, and they make all underwriting and pricing decisions.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="vf-section" id="safety">
-  <div class="vf-wrap">
-    <p class="ac-eyebrow">Staying safe</p>
-    <h2>How to tell it's really us.</h2>
-    <div class="vf-safe">
-      <div><span class="vf-safe-no">01</span><h3>Check the address bar.</h3><p>This page is on <strong>atlascrestllc.com</strong>. If a badge's QR code takes you anywhere else, the badge isn't ours.</p></div>
-      <div><span class="vf-safe-no">02</span><h3>Match the person.</h3><p>The photo and name on this page should match the person in front of you. You can also ask to see a photo ID.</p></div>
-      <div><span class="vf-safe-no">03</span><h3>Call if you're unsure.</h3><p>Call <a href="tel:+18634446700">(863) 444-6700</a> before letting anyone onto the property. If you ever feel unsafe, call 911.</p></div>
+<section class="ac-band ac-band-canvas" id="safety">
+  <div class="ac-wrap">
+    <p class="ac-eyebrow">Verification Checklist</p>
+    <h2 style="font-size:34px;margin-bottom:24px">How to confirm it is really us.</h2>
+    <div class="ac-grid-3">
+      <div class="ac-panel">
+        <div class="ac-panel-title">01 &middot; Address Bar</div>
+        <h3 style="font-size:22px;margin-bottom:8px">Check atlascrestllc.com</h3>
+        <p style="font-size:14px;color:var(--ac-ink-subtle)">This page is hosted on <strong>atlascrestllc.com</strong>. If a badge QR code leads elsewhere, it is not ours.</p>
+      </div>
+      <div class="ac-panel">
+        <div class="ac-panel-title">02 &middot; Photo &amp; Name</div>
+        <h3 style="font-size:22px;margin-bottom:8px">Match the person</h3>
+        <p style="font-size:14px;color:var(--ac-ink-subtle)">The photo and name shown above should match the person at your door. You may also request photo ID.</p>
+      </div>
+      <div class="ac-panel">
+        <div class="ac-panel-title">03 &middot; Direct Line</div>
+        <h3 style="font-size:22px;margin-bottom:8px">Call if unsure</h3>
+        <p style="font-size:14px;color:var(--ac-ink-subtle)">Call <a href="tel:+18634446700">(863) 444-6700</a> before granting access. If you ever feel unsafe, call 911.</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="vf-section" id="about">
-  <div class="vf-wrap">
-    <p class="ac-eyebrow">About Atlas Crest</p>
-    <p class="vf-body">Atlas Crest LLC is a Florida insurance services firm. Insurance companies hire us for property inspections, loss control surveys, and premium audits. We don't sell insurance. <a href="/about.html">More about us</a></p>
   </div>
 </section>
 
@@ -362,42 +246,47 @@
 <footer class="ac-footer">
   <div class="ac-footer-grid">
     <div>
-      <div class="ac-footer-mark"><img src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC"></div>
-      <div class="ac-footer-brand">ATLAS CREST LLC</div>
-      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and premium audits for carriers and MGAs. Based in Southwest Florida &mdash; one point of contact for every file.</p>
+      <img class="ac-footer-logo" src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC">
+      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and workers' compensation and general liability premium audits for insurance carriers, MGAs, and vendor networks. Headquartered in Southwest Florida with one point of contact for every file.</p>
     </div>
     <div class="ac-footer-col">
-      <div class="ac-footer-head">Carrier Services</div>
-      <a href="/field-services.html#loss-control">Loss control surveys</a>
-      <a href="/field-services.html#property">Commercial property &amp; COPE</a>
-      <a href="/field-services.html#audits">Premium audits (WC &amp; GL)</a>
+      <div class="ac-footer-head">Services</div>
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/inspection-services.html#cope">Property &amp; COPE Surveys</a>
+      <a href="/premium-audits.html">Premium Audits (WC &amp; GL)</a>
+      <a href="/field-services.html">Practice Overview</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Coverage &amp; Network</div>
-      <a href="/coverage.html">Coverage &amp; capacity</a>
-      <a href="/network.html">Field inspector network</a>
-      <a href="/careers.html">Careers &amp; open roles</a>
-      <a href="/apply.html">Apply now</a>
+      <a href="/coverage.html">Coverage &amp; Capacity</a>
+      <a href="/network.html">Field Inspector Network</a>
+      <a href="/careers.html">Careers &amp; Open Roles</a>
+      <a href="/apply.html">Apply Now</a>
+      <a href="/verify">Verify an Inspector</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Firm</div>
       <a href="/about.html">About Atlas Crest</a>
       <a href="/contact.html">Contact</a>
+      <a href="tel:+18634446700">(863) 444-6700</a>
+      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
+      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Atlas Command Login</a>
       <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
-      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Portal Login</a>
     </div>
   </div>
-  <div class="ac-footer-legal">
-    <span>Atlas Crest LLC &middot; Southwest Florida</span>
-    <div class="ac-footer-legal-links">
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html#cookies">Cookies</a>
-      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
-      <span>&copy; 2026 Atlas Crest LLC</span>
+  <div class="ac-footer-bar">
+    <div class="ac-footer-legal">
+      <span>Atlas Crest LLC &middot; Southwest Florida</span>
+      <div class="ac-footer-legal-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/privacy.html#cookies">Cookies</a>
+        <span>&copy; 2026 Atlas Crest LLC</span>
+      </div>
     </div>
   </div>
 </footer>
+
 <script src="/js/site.js"></script>
 <script src="/js/verify.js"></script>
 </body>

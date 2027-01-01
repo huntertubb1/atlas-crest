@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atlas Crest LLC">
 <meta property="og:title" content="Join the Atlas Crest field network">
-<meta property="og:description" content="Field inspectors, loss-control surveyors, and premium auditors for Atlas Crest. Independent contractors. Fee shown before you accept each assignment.">
+<meta property="og:description" content="How the Atlas Crest vetted inspector network works: commercial loss-control surveys, property inspections, premium audits, and field photo work. Independent contractors based in Southwest Florida.">
 <meta property="og:url" content="https://atlascrestllc.com/network.html">
 <meta property="og:image" content="https://atlascrestllc.com/assets/og-share-1200x630.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,376 +19,237 @@
 <meta property="og:image:alt" content="Atlas Crest LLC">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/atlas-crest-shield.png">
-<link rel="stylesheet" href="/css/site.css?v=2">
-<style>
-/* ── Inspector Network page ─────────────────────────────────────── */
-.nw-wrap { max-width: 1280px; margin: 0 auto; }
-
-/* small-caps panel heads inside framed blocks */
-.nw-head {
-  font: 600 11px var(--font-heading);
-  letter-spacing: .14em; text-transform: uppercase;
-  color: var(--color-accent-700);
-}
-
-/* list rows */
-.ac-li {
-  font-size: 13.5px; line-height: 1.5; padding: 11px 0;
-  border-bottom: 1px solid var(--color-divider);
-  display: flex; gap: 12px;
-  color: color-mix(in srgb, var(--color-text) 78%, transparent);
-}
-.ac-li:last-child { border-bottom: 0; }
-.ac-plus { color: var(--color-accent); font-family: var(--font-heading); }
-
-/* tags (squared, per system) */
-.tag {
-  display: inline-flex; align-items: center;
-  font-size: 11px; letter-spacing: .02em; padding: 3px 10px;
-  border-radius: 0;
-}
-.tag-accent { background: var(--color-accent-100); color: var(--color-accent-800); }
-.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
-
-/* hero */
-.nw-hero {
-  display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px;
-  padding: 66px var(--pad-x) 58px; align-items: end;
-  border-bottom: 1px solid var(--color-divider);
-}
-.nw-hero h1 {
-  font-size: 56px; line-height: 1.03; letter-spacing: -.02em;
-  margin: 0 0 22px; max-width: 18ch;
-}
-.nw-hero .ac-eyebrow { margin-bottom: 20px; }
-.nw-seeking {
-  padding: 24px 26px;
-  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
-}
-.nw-seeking .nw-head { margin-bottom: 10px; }
-.nw-seeking-tags { display: flex; gap: 7px; flex-wrap: wrap; }
-
-/* facing framed lists */
-.nw-lists {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
-  padding: 60px var(--pad-x);
-  border-bottom: 1px solid var(--color-divider);
-  align-items: start;
-}
-.nw-lists .blueprint { padding: 28px 30px; }
-.nw-lists .nw-head { margin-bottom: 6px; }
-.nw-note {
-  font-size: 13px; line-height: 1.5; margin: 14px 0 0;
-  color: var(--color-muted);
-}
-.nw-note a { color: var(--color-accent); }
-
-/* entry-level band */
-.nw-entry {
-  display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px;
-  padding: 60px var(--pad-x);
-  border-bottom: 1px solid var(--color-divider);
-  align-items: start;
-}
-.nw-entry .ac-eyebrow { margin-bottom: 18px; }
-.nw-entry h2 { font-size: 38px; line-height: 1.06; margin: 0 0 18px; max-width: 20ch; }
-.nw-entry .ac-lead { max-width: 50ch; margin-bottom: 22px; }
-.nw-areas { padding: 26px 28px; }
-.nw-areas .nw-head { margin-bottom: 12px; }
-.nw-areas-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 22px; }
-@media (max-width: 900px) {
-  .nw-entry { grid-template-columns: 1fr; gap: 26px; padding: 28px var(--pad-x); }
-  .nw-entry h2 { font-size: 26px; margin-bottom: 14px; }
-  .nw-areas { padding: 22px 20px; }
-}
-
-/* dark four-step band */
-.nw-steps-band { padding: 60px var(--pad-x); }
-.nw-steps-band .ac-eyebrow { margin-bottom: 30px; }
-.nw-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-.nw-step { padding: 0 28px; border-right: 1px solid color-mix(in srgb, var(--ac-field-ink) 22%, transparent); }
-.nw-step:first-child { padding-left: 0; }
-.nw-step:last-child { padding-right: 0; border-right: 0; }
-.nw-step-num {
-  font: 600 12px var(--font-heading);
-  letter-spacing: .12em; color: var(--color-accent-400);
-  margin-bottom: 8px;
-}
-.nw-step-title { font: 600 24px var(--font-heading); margin-bottom: 6px; }
-.nw-step p {
-  font-size: 13px; line-height: 1.5; margin: 0;
-  color: color-mix(in srgb, var(--ac-field-ink) 76%, transparent);
-}
-
-/* apply section */
-.nw-apply {
-  display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px;
-  padding: 64px var(--pad-x);
-  border-bottom: 1px solid var(--color-divider);
-}
-.nw-apply .ac-eyebrow { margin-bottom: 20px; }
-.nw-apply h2 { font-size: 38px; line-height: 1.06; margin: 0 0 20px; max-width: 18ch; }
-.nw-apply .ac-lead { max-width: 44ch; margin-bottom: 26px; }
-.nw-facts { display: grid; border-top: 1px solid var(--color-divider); }
-.nw-fact {
-  display: flex; justify-content: space-between; gap: 16px;
-  padding: 14px 0; border-bottom: 1px solid var(--color-divider);
-  font-size: 13.5px;
-}
-.nw-fact > span:first-child { color: var(--color-muted); }
-
-.nw-form { padding: 30px; display: flex; flex-direction: column; gap: 18px; }
-.nw-terms { display: flex; flex-direction: column; gap: 9px; padding: 15px 17px;
-  border-left: 3px solid var(--color-accent-700); background: color-mix(in srgb, var(--color-accent-700) 5%, transparent); }
-.nw-terms p { margin: 0; font-size: 12.5px; line-height: 1.55;
-  color: color-mix(in srgb, var(--color-text) 78%, transparent); }
-.nw-terms strong { color: var(--color-text); }
-.nw-error { margin: 0; padding: 11px 14px; font-size: 13px; line-height: 1.45;
-  border-left: 3px solid #A63A2B; background: color-mix(in srgb, #A63A2B 8%, transparent); color: var(--color-text); }
-.nw-form-help { margin: -4px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--color-muted); }
-.nw-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.nw-radios { display: flex; gap: 20px; padding-top: 4px; flex-wrap: wrap; }
-.nw-form .btn-primary { padding: 13px; font-size: 15px; }
-/* Keep the honeypot out of sight without display:none, which some browsers autofill. */
-.nw-honey {
-  position: absolute;
-  left: -10000px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-/* ── responsive ─────────────────────────────────────────────────── */
-@media (max-width: 900px) {
-  .nw-hero { grid-template-columns: 1fr; gap: 24px; padding: 30px var(--pad-x); align-items: start; }
-  .nw-hero h1 { font-size: 36px; margin-bottom: 16px; }
-  .nw-hero .ac-eyebrow { margin-bottom: 14px; }
-  .nw-lists { grid-template-columns: 1fr; gap: 26px; padding: 26px var(--pad-x); }
-  .nw-steps-band { padding: 28px var(--pad-x); }
-  .nw-steps-band .ac-eyebrow { margin-bottom: 16px; }
-  .nw-steps { grid-template-columns: 1fr; gap: 16px; }
-  .nw-step { display: flex; gap: 12px; padding: 0; border-right: 0; }
-  .nw-step-num { padding-top: 5px; margin-bottom: 0; }
-  .nw-step-title { font-size: 20px; margin-bottom: 2px; }
-  .nw-step p { font-size: 12.5px; }
-  .nw-apply { grid-template-columns: 1fr; gap: 32px; padding: 28px var(--pad-x); }
-  .nw-apply h2 { font-size: 26px; margin-bottom: 16px; }
-  .nw-form { padding: 22px 20px; gap: 14px; }
-  .nw-form-row { grid-template-columns: 1fr; gap: 14px; }
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=3">
 </head>
 <body>
 
 <header class="ac-header">
-  <a href="/" class="ac-brand">
-    <span class="ac-brand-tile"><img src="/assets/atlas-crest-shield.png" alt="Atlas Crest shield"></span>
-    <span>
-      <span class="ac-brand-name" style="display:block">ATLAS CREST</span>
-      <span class="ac-brand-tag" style="display:block">Insurance Services</span>
-    </span>
-  </a>
-  <nav class="ac-nav" aria-label="Primary">
-    <a href="/field-services.html">Field Services</a>
-    <a href="/coverage.html">Coverage</a>
-    <a href="/network.html" aria-current="page">Field Network</a>
-    <a href="/about.html">About</a>
-    <a href="/careers.html">Careers</a>
-    <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-  </nav>
-  <a class="btn btn-primary" href="/contact.html">Contact us</a>
-  <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="ac-header-inner">
+    <a href="/" class="ac-brand">
+      <span class="ac-brand-mark"><img src="/assets/atlas-crest-shield.png" alt="Atlas Crest LLC shield"></span>
+      <span class="ac-brand-text">
+        <span class="ac-brand-name">ATLAS CREST</span>
+        <span class="ac-brand-tag">Insurance Services</span>
+      </span>
+    </a>
+    <nav class="ac-nav" aria-label="Primary">
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/premium-audits.html">Premium Audits</a>
+      <a href="/coverage.html">Coverage</a>
+      <a href="/network.html" aria-current="page">Field Network</a>
+      <a href="/about.html">About</a>
+      <a href="/careers.html">Careers</a>
+    </nav>
+    <div class="ac-header-actions">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
+    </div>
+    <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
   <nav class="ac-drawer" aria-label="Mobile">
     <a href="/">Home</a>
-    <a href="/field-services.html">Field Services</a>
+    <a href="/inspection-services.html">Inspection Services</a>
+    <a href="/premium-audits.html">Premium Audits</a>
     <a href="/coverage.html">Coverage</a>
     <a href="/network.html" aria-current="page">Field Network</a>
     <a href="/about.html">About</a>
     <a href="/careers.html">Careers</a>
-    <a href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-    <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    <div class="ac-drawer-cta">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
+    </div>
   </nav>
 </header>
 
 <main>
 
-<!-- hero + currently seeking -->
-<div class="nw-wrap">
-  <section class="nw-hero">
+<section class="ac-page-hero on-dark">
+  <div class="ac-wrap ac-hero-grid">
     <div>
-      <p class="ac-eyebrow">For independent inspectors &amp; auditors</p>
+      <p class="ac-eyebrow">For Independent Inspectors &amp; Auditors</p>
       <h1>Assignments, without the chasing.</h1>
-      <p class="ac-lead" style="max-width:54ch">We are building a vetted network of independent inspectors and auditors for commercial loss-control surveys, property inspections, premium audits, and field photo work. You choose which offers to accept and complete the stated scope in Atlas Command. We handle the client relationship, internal QA review, and carrier billing — with one point of contact for every file. No experience? <a href="#photo-inspectors">Start here</a>.</p>
-      <p><a class="btn btn-primary blueprint" href="/apply.html">Apply now<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a></p>
-    </div>
-    <div class="blueprint nw-seeking">
-      <div class="nw-head">Recruiting status</div>
-      <div class="nw-seeking-tags">
-        <span class="tag tag-accent">Active Territory: Southwest Florida</span>
-        <span class="tag tag-outline">Expanding Vetted Coverage: Tampa Bay</span>
-        <span class="tag tag-outline">Expanding Vetted Coverage: Miami-Dade</span>
-        <span class="tag tag-accent">Open: Experienced Loss Control, Property &amp; Premium Audit</span>
-      </div>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    </div>
-  </section>
-
-  <!-- facing framed lists -->
-  <section class="nw-lists">
-    <div class="blueprint">
-      <div class="nw-head">Experienced inspectors and auditors</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Demonstrated experience in the line you are applying for</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Current Certificate of Insurance (General Liability and E&amp;O) and cleared background check verified before paid assignments</div>
-      <div class="ac-li"><span class="ac-plus">+</span>A camera, a measuring tool, and a reliable vehicle</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Files written to our scope and photo standard</div>
-      <div class="ac-li"><span class="ac-plus">+</span>A prompt yes or no when an assignment is offered</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Direct, professional contact with the insured</div>
-      <p class="nw-note">Experienced loss-control, property, and premium audit professionals can apply now. Assignment volume depends on client work and is not guaranteed. New to this work? The <a href="#photo-inspectors">field photo inspector</a> route below requires no prior inspection experience.</p>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    </div>
-    <div class="blueprint">
-      <div class="nw-head">What you get from us</div>
-      <div class="ac-li"><span class="ac-plus">+</span>The exact per-assignment fee shown before you accept</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Scope, address, access instructions, and deadline supplied up front</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Scheduling and client questions handled by us</div>
-      <div class="ac-li"><span class="ac-plus">+</span>A review pass before anything goes to the carrier</div>
-      <div class="ac-li"><span class="ac-plus">+</span>No exclusivity — work our assignments alongside your own</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Paid on our terms, not the carrier's</div>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    </div>
-  </section>
-
-  <!-- entry-level track -->
-  <section class="nw-entry" id="photo-inspectors">
-    <div>
-      <p class="ac-eyebrow">Open now — no experience required</p>
-      <h2>Field photo inspectors: Southwest Florida, Miami-Dade, and Tampa Bay.</h2>
-      <p class="ac-lead">The entry route into the network, and the way new inspectors build toward commercial work. Visit the assigned property, complete the required questions, take clear photos, and record the measurements and sketch the assignment requires. Review and save your work before leaving, then confirm it has uploaded when connected. Atlas Crest reviews the file before client delivery. Follow each assignment’s appointment and access instructions.</p>
-      <div class="nw-facts">
-        <div class="nw-fact"><span>Pay</span><span>Per-assignment fee varies by client, scope, and route; the exact amount is shown before you decide whether to accept</span></div>
-        <div class="nw-fact"><span>Engagement</span><span>Independent contractor, 1099 — choose which offers to accept; accepted work has a stated deadline and access instructions</span></div>
-        <div class="nw-fact"><span>Volume</span><span>Client assignments arrive in waves, with quiet stretches; no minimum or guaranteed income</span></div>
+      <p class="ac-lead">We operate a vetted network of independent inspectors and auditors for commercial loss-control surveys, property inspections, premium audits, and field photo work. You choose which offers to accept and complete the stated scope in Atlas Command; we handle client management, QA review, and billing. New to inspections? <a href="#photo-inspectors" style="color:#FFFFFF">Start here</a>.</p>
+      <div class="ac-hero-ctas">
+        <a class="btn btn-primary" href="/apply.html">Apply now</a>
+        <a class="btn btn-secondary" href="/documents/atlas-field-expectations-and-practice.pdf">Work &amp; practice guide (PDF)</a>
       </div>
     </div>
-    <div class="blueprint nw-areas">
-      <div class="nw-head">Active &amp; expansion markets</div>
-      <div class="nw-areas-tags">
-        <span class="tag tag-accent">Port Charlotte</span>
-        <span class="tag tag-accent">Punta Gorda</span>
-        <span class="tag tag-accent">North Port</span>
-        <span class="tag tag-accent">Fort Myers &amp; Naples</span>
-        <span class="tag tag-accent">Sarasota</span>
-        <span class="tag tag-accent">Arcadia / DeSoto County</span>
-        <span class="tag tag-outline">Tampa Bay (Expanding)</span>
-        <span class="tag tag-outline">Miami-Dade (Expanding)</span>
-      </div>
-      <p class="nw-note">Southwest Florida is our active field service territory. Tampa Bay and Miami-Dade are expansion markets where we are building our roster of vetted inspectors ahead of carrier volume. All field roles require a cleared background check and current insurance documentation (COI / auto coverage) on file before paid assignments are dispatched. Volume is not guaranteed.</p>
-      <div class="nw-head">What you need</div>
-      <div class="ac-li"><span class="ac-plus">+</span>A background check that clears before your first assignment. Screening is handled through an approved provider or client process, is separate from this application, and is not same-day.</div>
-      <div class="ac-li"><span class="ac-plus">+</span>A reliable vehicle, valid driver's license, and current insurance documentation (auto + applicable COI verified in Atlas Command before paid work)</div>
-      <div class="ac-li"><span class="ac-plus">+</span>A phone with a working camera, location services, data, and screen lock. Atlas must verify installation on your specific phone before your first route.</div>
-      <div class="ac-li"><span class="ac-plus">+</span>An extension pole with a secure phone mount, plus a tape measure or measuring wheel. No roof or ladder climbing.</div>
-      <div class="ac-li"><span class="ac-plus">+</span>Completed onboarding, a reviewed practice inspection, and Atlas approval before paid work</div>
-      <div class="ac-li"><span class="ac-plus">+</span>A prompt yes or no when an assignment is offered</div>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    </div>
-  </section>
-</div>
-
-<div class="nw-wrap"><section class="blueprint" style="padding:24px;margin:24px 0">
-  <h2>Know the work before you move forward</h2>
-  <p>Read the field expectations and practice checklist. Be ready to explain how you handle an inaccessible area, a missing photo, an offline save, and a correction request.</p>
-  <p><a class="btn btn-primary" href="/documents/atlas-field-expectations-and-practice.pdf">Download the work and practice guide (PDF)</a></p>
-</section></div>
-
-<!-- dark four-step band (full-bleed) -->
-<section class="ac-field-section on-dark">
-  <div class="nw-wrap nw-steps-band">
-    <p class="ac-eyebrow">How it works</p>
-    <div class="nw-steps">
-      <div class="nw-step">
-        <div class="nw-step-num">01</div>
-        <div>
-          <div class="nw-step-title">Apply</div>
-          <p>Fill in the short application with your lines, territory, and credentials. We review and talk.</p>
-        </div>
-      </div>
-      <div class="nw-step">
-        <div class="nw-step-num">02</div>
-        <div>
-          <div class="nw-step-title">Onboard</div>
-          <p>Required documents and screening reviewed, phone installation verified, and practice inspection completed and reviewed. Atlas confirms readiness before offering live work.</p>
-        </div>
-      </div>
-      <div class="nw-step">
-        <div class="nw-step-num">03</div>
-        <div>
-          <div class="nw-step-title">Accept work</div>
-          <p>Assignments come to you with the fee stated. Accept what fits your week.</p>
-        </div>
-      </div>
-      <div class="nw-step">
-        <div class="nw-step-num">04</div>
-        <div>
-          <div class="nw-step-title">Get paid</div>
-          <p>Submit complete work for review and correct any missing items. Approved work is paid under the written terms you receive before live assignments; volume and income are not guaranteed.</p>
-        </div>
+    <div class="ac-panel-dark">
+      <div class="ac-panel-title">Recruiting Status</div>
+      <div class="ac-kv">
+        <div class="ac-kv-row"><span class="ac-kv-key">Active Field</span><span class="ac-kv-val">Southwest Florida (Port Charlotte, Punta Gorda, North Port, Fort Myers, Naples, Sarasota)</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Expanding</span><span class="ac-kv-val">Vetted inspector coverage in Tampa Bay &amp; Miami-Dade</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Experienced</span><span class="ac-kv-val">Open for commercial loss control, property COPE &amp; premium audit pros</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- apply -->
-<div class="nw-wrap">
-  <section class="nw-apply" style="grid-template-columns:1fr">
+<section class="ac-band ac-band-white">
+  <div class="ac-wrap ac-grid-2">
+    <div class="ac-panel ac-panel-navy">
+      <div class="ac-panel-title">Experienced Inspectors &amp; Auditors</div>
+      <ul class="ac-list">
+        <li><span class="ac-list-bullet"></span><span>Demonstrated experience in commercial loss control, property COPE, or premium audit</span></li>
+        <li><span class="ac-list-bullet"></span><span>Current Certificate of Insurance (GL and E&amp;O) and cleared background check verified before paid assignments</span></li>
+        <li><span class="ac-list-bullet"></span><span>A smartphone/camera, measuring tool, and reliable vehicle</span></li>
+        <li><span class="ac-list-bullet"></span><span>Reports completed cleanly to our scope and photo caption standard</span></li>
+        <li><span class="ac-list-bullet"></span><span>Prompt acceptance or decline when an assignment is offered</span></li>
+        <li><span class="ac-list-bullet"></span><span>Professional, clear communication on site with insured contacts</span></li>
+      </ul>
+      <p class="ac-form-help" style="margin-top:16px">Assignment volume depends on client demand and is not guaranteed. New to field work? See the <a href="#photo-inspectors">field photo inspector</a> track below.</p>
+    </div>
+    <div class="ac-panel ac-panel-accent">
+      <div class="ac-panel-title">What You Get From Atlas Crest</div>
+      <ul class="ac-list">
+        <li><span class="ac-list-bullet"></span><span>The exact per-assignment fee shown up front before you accept</span></li>
+        <li><span class="ac-list-bullet"></span><span>Scope, address, access notes, and due date supplied clearly in Atlas Command</span></li>
+        <li><span class="ac-list-bullet"></span><span>Scheduling, insured outreach, and carrier questions handled by our office</span></li>
+        <li><span class="ac-list-bullet"></span><span>An internal QA review pass before anything reaches the carrier</span></li>
+        <li><span class="ac-list-bullet"></span><span>No exclusivity — work our assignments alongside your existing clients</span></li>
+        <li><span class="ac-list-bullet"></span><span>Paid on Atlas Crest's written terms, not waiting on carrier billing cycles</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="photo-inspectors" class="ac-band ac-band-canvas">
+  <div class="ac-wrap ac-grid-2">
+    <div>
+      <p class="ac-eyebrow">Entry Track &middot; No Experience Required</p>
+      <h2 style="font-size:clamp(28px,3vw,38px);margin-bottom:16px">Field photo inspectors: Southwest Florida, Tampa Bay, and Miami-Dade.</h2>
+      <p class="ac-lead" style="margin-bottom:24px">The entry route into our vetted inspector network. Visit assigned properties, complete required survey questions, capture clear photographs, and record required measurements and sketches before uploading for Atlas Crest review.</p>
+      <div class="ac-kv">
+        <div class="ac-kv-row"><span class="ac-kv-key">Pay</span><span class="ac-kv-val">Per-assignment fee varies by client, scope, and route; shown before you accept</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Engagement</span><span class="ac-kv-val">Independent contractor (1099); choose which offers fit your schedule</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Volume</span><span class="ac-kv-val">Client orders arrive in waves with quiet stretches; no minimum or guaranteed income</span></div>
+      </div>
+    </div>
+    <div class="ac-panel">
+      <div class="ac-panel-title">Active &amp; Expansion Markets</div>
+      <div class="ac-tags" style="margin-bottom:16px">
+        <span class="ac-tag ac-tag-solid">Port Charlotte</span>
+        <span class="ac-tag ac-tag-solid">Punta Gorda</span>
+        <span class="ac-tag ac-tag-solid">North Port</span>
+        <span class="ac-tag ac-tag-solid">Fort Myers &amp; Naples</span>
+        <span class="ac-tag ac-tag-solid">Sarasota</span>
+        <span class="ac-tag ac-tag-solid">DeSoto County</span>
+        <span class="ac-tag ac-tag-tint">Tampa Bay (Expanding)</span>
+        <span class="ac-tag ac-tag-tint">Miami-Dade (Expanding)</span>
+      </div>
+      <div class="ac-panel-title" style="margin-top:20px">Requirements Before Paid Work</div>
+      <ul class="ac-list">
+        <li><span class="ac-list-bullet"></span><span>Cleared background check through an approved screening provider (separate from application; not same-day)</span></li>
+        <li><span class="ac-list-bullet"></span><span>Reliable vehicle, valid driver's license, and current insurance documentation (auto + applicable COI verified in Atlas Command)</span></li>
+        <li><span class="ac-list-bullet"></span><span>Smartphone with working camera, location services, data, and screen lock</span></li>
+        <li><span class="ac-list-bullet"></span><span>Extension pole with secure phone mount plus tape measure or measuring wheel (no roof or ladder climbing)</span></li>
+        <li><span class="ac-list-bullet"></span><span>Completed onboarding, reviewed practice inspection, and Atlas approval before live paid work</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ac-band-tight ac-band-white">
+  <div class="ac-wrap">
+    <div class="ac-panel ac-panel-tint ac-grid-2" style="align-items:center">
+      <div>
+        <div class="ac-panel-title">Field Expectations</div>
+        <h2 style="font-size:28px;margin-bottom:8px">Know the standard before you move forward.</h2>
+        <p style="font-size:14.5px;color:var(--ac-ink-subtle)">Read the field expectations and practice checklist so you know how we handle inaccessible areas, required photo angles, offline saves, and QA correction requests.</p>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <a class="btn btn-navy" href="/documents/atlas-field-expectations-and-practice.pdf">Download work &amp; practice guide (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ac-band ac-band-dark on-dark">
+  <div class="ac-wrap">
+    <p class="ac-eyebrow">Onboarding Process</p>
+    <div class="ac-steps" style="margin-top:20px">
+      <div class="ac-step">
+        <div class="ac-step-num">01</div>
+        <h3>Apply</h3>
+        <p>Submit the short application with your lines, territory, availability, and credentials. We review every submission directly.</p>
+      </div>
+      <div class="ac-step">
+        <div class="ac-step-num">02</div>
+        <h3>Onboard</h3>
+        <p>Required compliance documents, background screening, phone setup, and a reviewed practice inspection are confirmed before paid offers.</p>
+      </div>
+      <div class="ac-step">
+        <div class="ac-step-num">03</div>
+        <h3>Accept Work</h3>
+        <p>Assignments are offered with scope, deadline, and fee displayed clearly. Accept what fits your route and week.</p>
+      </div>
+      <div class="ac-step">
+        <div class="ac-step-num">04</div>
+        <h3>Get Paid</h3>
+        <p>Submit complete files for QA review and resolve any missing items. Approved work is paid under your written contractor terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ac-band-tight ac-band-canvas">
+  <div class="ac-wrap ac-grid-2" style="align-items:center">
     <div>
       <p class="ac-eyebrow">Apply</p>
-      <h2>Ready to apply?</h2>
-      <p class="ac-lead">The application is short. Choose field work (vetted inspector, surveyor, or auditor) or Executive Assistant / Operations Coordinator and we will reply by email.</p>
-      <p><a class="btn btn-primary blueprint" href="/apply.html">Go to the application<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></a></p>
+      <h2 style="font-size:clamp(28px,3vw,36px);margin-bottom:10px">Ready to join the vetted field network?</h2>
+      <p class="ac-lead">Complete the short application for field work or operations coordination. We reply by email.</p>
     </div>
-  </section>
-</div>
+    <div style="display:flex;justify-content:flex-end">
+      <a class="btn btn-primary" href="/apply.html">Go to the application</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
 <footer class="ac-footer">
   <div class="ac-footer-grid">
     <div>
-      <div class="ac-footer-mark"><img src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC"></div>
-      <div class="ac-footer-brand">ATLAS CREST LLC</div>
-      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and premium audits for carriers and MGAs. Based in Southwest Florida &mdash; one point of contact for every file.</p>
+      <img class="ac-footer-logo" src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC">
+      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and workers' compensation and general liability premium audits for insurance carriers, MGAs, and vendor networks. Headquartered in Southwest Florida with one point of contact for every file.</p>
     </div>
     <div class="ac-footer-col">
-      <div class="ac-footer-head">Carrier Services</div>
-      <a href="/field-services.html#loss-control">Loss control surveys</a>
-      <a href="/field-services.html#property">Commercial property &amp; COPE</a>
-      <a href="/field-services.html#audits">Premium audits (WC &amp; GL)</a>
+      <div class="ac-footer-head">Services</div>
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/inspection-services.html#cope">Property &amp; COPE Surveys</a>
+      <a href="/premium-audits.html">Premium Audits (WC &amp; GL)</a>
+      <a href="/field-services.html">Practice Overview</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Coverage &amp; Network</div>
-      <a href="/coverage.html">Coverage &amp; capacity</a>
-      <a href="/network.html">Field inspector network</a>
-      <a href="/careers.html">Careers &amp; open roles</a>
-      <a href="/apply.html">Apply now</a>
+      <a href="/coverage.html">Coverage &amp; Capacity</a>
+      <a href="/network.html">Field Inspector Network</a>
+      <a href="/careers.html">Careers &amp; Open Roles</a>
+      <a href="/apply.html">Apply Now</a>
+      <a href="/verify">Verify an Inspector</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Firm</div>
       <a href="/about.html">About Atlas Crest</a>
       <a href="/contact.html">Contact</a>
+      <a href="tel:+18634446700">(863) 444-6700</a>
+      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
+      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Atlas Command Login</a>
       <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
-      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Portal Login</a>
     </div>
   </div>
-  <div class="ac-footer-legal">
-    <span>Atlas Crest LLC &middot; Southwest Florida</span>
-    <div class="ac-footer-legal-links">
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html#cookies">Cookies</a>
-      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
-      <span>&copy; 2026 Atlas Crest LLC</span>
+  <div class="ac-footer-bar">
+    <div class="ac-footer-legal">
+      <span>Atlas Crest LLC &middot; Southwest Florida</span>
+      <div class="ac-footer-legal-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/privacy.html#cookies">Cookies</a>
+        <span>&copy; 2026 Atlas Crest LLC</span>
+      </div>
     </div>
   </div>
 </footer>

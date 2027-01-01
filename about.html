@@ -7,299 +7,190 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Atlas Crest LLC</title>
 <meta name="description" content="Atlas Crest LLC is a Southwest Florida insurance services firm specializing in carrier field inspections, loss control surveys, and premium audits — with one point of contact for every file.">
+<link rel="canonical" href="https://atlascrestllc.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas Crest LLC">
+<meta property="og:title" content="About — Atlas Crest LLC">
+<meta property="og:description" content="Atlas Crest LLC is a Southwest Florida insurance services firm specializing in carrier field inspections, loss control surveys, and premium audits — with one point of contact for every file.">
+<meta property="og:url" content="https://atlascrestllc.com/about.html">
+<meta property="og:image" content="https://atlascrestllc.com/assets/og-share-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atlas Crest LLC">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/atlas-crest-shield.png">
-<link rel="stylesheet" href="/css/site.css?v=2">
-<style>
-/* ── About page ─────────────────────────────────────────────────── */
-.about-wrap { max-width: 1280px; margin: 0 auto; }
-
-/* hero */
-.about-hero { padding: 70px var(--pad-x) 60px; border-bottom: 1px solid var(--color-divider); }
-.about-hero .ac-eyebrow { margin-bottom: 22px; }
-.about-hero h1 {
-  font-size: 58px; line-height: 1.02; letter-spacing: -.02em;
-  margin: 0 0 40px; max-width: 22ch;
-}
-.about-hero-grid {
-  display: grid; grid-template-columns: 1.15fr 1fr;
-  gap: 64px; align-items: start;
-}
-.ac-body { font-size: 16.5px; line-height: 1.66; margin: 0 0 18px; }
-.ac-body:last-child { margin-bottom: 0; }
-.about-portrait { aspect-ratio: 4 / 5; }
-.about-portrait-label {
-  font: 600 12px var(--font-heading); letter-spacing: .14em;
-  text-transform: uppercase; color: var(--color-accent-700);
-}
-.about-portrait-cap {
-  font-size: 11.5px; color: var(--color-caption);
-  max-width: 24ch; margin-top: 6px; line-height: 1.45;
-}
-
-/* values band (full-bleed dark) */
-.about-values { padding: 64px var(--pad-x); }
-.about-values .ac-eyebrow { margin-bottom: 30px; }
-.about-values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-.about-value { padding: 0 28px; border-right: 1px solid color-mix(in srgb, var(--ac-field-ink) 22%, transparent); }
-.about-value:first-child { padding-left: 0; }
-.about-value:last-child { padding-right: 0; border-right: 0; }
-.about-value-name { font: 600 30px var(--font-heading); margin-bottom: 8px; letter-spacing: -.015em; }
-.about-value p {
-  font-size: 13.5px; line-height: 1.55; margin: 0;
-  color: color-mix(in srgb, var(--ac-field-ink) 78%, transparent);
-}
-
-/* how the firm runs */
-.about-runs {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
-  padding: 64px var(--pad-x); border-bottom: 1px solid var(--color-divider);
-  align-items: start;
-}
-.about-runs h2 { font-size: 36px; line-height: 1.06; margin: 0 0 18px; max-width: 20ch; }
-.about-runs .ac-lead { max-width: 48ch; }
-.about-runs .ac-lead + .ac-lead { margin-top: 14px; }
-.about-practice { padding: 28px 30px; }
-.about-practice-head {
-  font: 600 11px var(--font-heading); letter-spacing: .14em;
-  text-transform: uppercase; color: var(--color-accent-700); margin-bottom: 6px;
-}
-.ac-li {
-  font-size: 13.5px; line-height: 1.5; padding: 11px 0;
-  border-bottom: 1px solid var(--color-divider);
-  display: flex; gap: 12px;
-  color: color-mix(in srgb, var(--color-text) 78%, transparent);
-}
-.ac-li:last-of-type { border-bottom: 0; }
-.ac-plus { color: var(--color-accent); font-family: var(--font-heading); }
-
-/* closing CTA */
-.about-cta {
-  display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px;
-  padding: 56px var(--pad-x); align-items: center;
-  border-bottom: 1px solid var(--color-divider);
-}
-.about-cta h2 { font-size: 32px; line-height: 1.08; margin: 0 0 14px; max-width: 24ch; }
-.about-cta .ac-lead { max-width: 48ch; }
-.about-cta-actions { display: flex; gap: 12px; justify-content: flex-end; }
-.about-cta-actions .btn { padding: 12px 22px; font-size: 14px; }
-
-/* ── responsive ─────────────────────────────────────────────────── */
-@media (max-width: 900px) {
-  .about-hero { padding: 30px 20px; }
-  .about-hero .ac-eyebrow { margin-bottom: 14px; }
-  .about-hero h1 { font-size: 36px; line-height: 1.03; margin-bottom: 18px; }
-  .about-hero-grid { grid-template-columns: 1fr; gap: 26px; }
-  .ac-body { font-size: 15.5px; line-height: 1.64; margin-bottom: 14px; }
-
-  .about-values { padding: 28px 20px; }
-  .about-values .ac-eyebrow { margin-bottom: 20px; }
-  .about-values-grid { grid-template-columns: 1fr; gap: 20px; }
-  .about-value { padding: 0; border-right: 0; }
-  .about-value-name { font-size: 24px; margin-bottom: 2px; }
-  .about-value p { font-size: 13px; }
-
-  .about-runs { grid-template-columns: 1fr; gap: 20px; padding: 28px 20px; }
-  .about-runs h2 { font-size: 26px; line-height: 1.1; margin-bottom: 12px; }
-  .about-practice { padding: 20px; }
-
-  .about-cta { grid-template-columns: 1fr; gap: 20px; padding: 28px 20px; }
-  .about-cta h2 { font-size: 26px; }
-  .about-cta-actions { justify-content: flex-start; flex-wrap: wrap; }
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=3">
 </head>
 <body>
 
 <header class="ac-header">
-  <a href="/" class="ac-brand">
-    <span class="ac-brand-tile"><img src="/assets/atlas-crest-shield.png" alt="Atlas Crest shield"></span>
-    <span>
-      <span class="ac-brand-name" style="display:block">ATLAS CREST</span>
-      <span class="ac-brand-tag" style="display:block">Insurance Services</span>
-    </span>
-  </a>
-  <nav class="ac-nav" aria-label="Primary">
-    <a href="/field-services.html">Field Services</a>
-    <a href="/coverage.html">Coverage</a>
-    <a href="/network.html">Field Network</a>
-    <a href="/about.html" aria-current="page">About</a>
-    <a href="/careers.html">Careers</a>
-    <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-  </nav>
-  <a class="btn btn-primary" href="/contact.html">Contact us</a>
-  <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="ac-header-inner">
+    <a href="/" class="ac-brand">
+      <span class="ac-brand-mark"><img src="/assets/atlas-crest-shield.png" alt="Atlas Crest LLC shield"></span>
+      <span class="ac-brand-text">
+        <span class="ac-brand-name">ATLAS CREST</span>
+        <span class="ac-brand-tag">Insurance Services</span>
+      </span>
+    </a>
+    <nav class="ac-nav" aria-label="Primary">
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/premium-audits.html">Premium Audits</a>
+      <a href="/coverage.html">Coverage</a>
+      <a href="/network.html">Field Network</a>
+      <a href="/about.html" aria-current="page">About</a>
+      <a href="/careers.html">Careers</a>
+    </nav>
+    <div class="ac-header-actions">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
+    </div>
+    <button class="ac-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
   <nav class="ac-drawer" aria-label="Mobile">
     <a href="/">Home</a>
-    <a href="/field-services.html">Field Services</a>
+    <a href="/inspection-services.html">Inspection Services</a>
+    <a href="/premium-audits.html">Premium Audits</a>
     <a href="/coverage.html">Coverage</a>
     <a href="/network.html">Field Network</a>
     <a href="/about.html" aria-current="page">About</a>
     <a href="/careers.html">Careers</a>
-    <a href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
-    <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    <div class="ac-drawer-cta">
+      <a class="ac-portal-link" href="https://command.atlascrestllc.com" rel="noopener">Portal Login</a>
+      <a class="btn btn-primary btn-sm" href="/contact.html">Contact</a>
+    </div>
   </nav>
 </header>
 
 <main>
 
-  <!-- hero -->
-  <div class="about-wrap">
-    <section class="about-hero">
+<section class="ac-page-hero on-dark">
+  <div class="ac-wrap ac-hero-grid">
+    <div>
       <p class="ac-eyebrow">About Atlas Crest</p>
       <h1>We have sat on the other side of the desk.</h1>
-      <div class="about-hero-grid">
-        <div>
-          <p class="ac-body">Atlas Crest LLC is a Southwest Florida insurance services firm built around carrier field inspections and commercial premium audits. We spend our days in physical risks, underwriting documentation, payroll ledgers, and class codes &mdash; the evidence that decides whether a policy is rated and underwritten accurately.</p>
-          <p class="ac-body">For carriers, MGAs, and vendor networks, we deliver commercial loss control surveys, property COPE inspections, and workers' compensation and general liability premium audits &mdash; directly across Southwest Florida, remotely nationwide for virtual audits, and through vetted independent inspectors administered in-house.</p>
-          <p class="ac-body">Every file carries one point of contact from intake through delivery, and every report passes our internal QA review before it enters your carrier portal.</p>
-        </div>
-        <div class="blueprint ac-placeholder about-portrait">
-          <svg viewBox="0 0 400 500" role="img" aria-label="Line drawing of a desk with payroll ledgers, an open audit file, and a calculator" style="width:100%;height:100%;display:block;color:var(--color-accent)" fill="none" stroke="currentColor" stroke-width="1.2">
-            <!-- wall + framed certificate -->
-            <rect x="248" y="66" width="92" height="66"/>
-            <rect x="258" y="76" width="72" height="46" stroke-width="1" opacity=".7"/>
-            <path d="M268 92 L320 92 M268 102 L320 102 M280 112 L308 112" stroke-width="1" opacity=".5"/>
-            <!-- desk lamp -->
-            <path d="M84 210 L84 196 L150 140 L166 152" />
-            <path d="M150 128 L178 156 L160 172 L136 146 Z"/>
-            <path d="M64 214 L104 214" stroke-width="1.6"/>
-            <path d="M156 176 L196 228" stroke-dasharray="3 5" stroke-width="1" opacity=".6"/>
-            <!-- desk -->
-            <path d="M40 330 L360 330" stroke-width="1.6"/>
-            <path d="M56 330 L56 452 M344 330 L344 452" />
-            <path d="M40 452 L372 452" stroke-width="1" opacity="0"/>
-            <!-- ledger stack (left) -->
-            <rect x="66" y="302" width="88" height="12"/>
-            <rect x="72" y="288" width="88" height="12"/>
-            <rect x="68" y="274" width="88" height="12"/>
-            <text x="80" y="311" font-family="Barlow Condensed, Arial, sans-serif" font-size="9" letter-spacing="1.5" fill="currentColor" stroke="none">PAYROLL 2025</text>
-            <text x="86" y="297" font-family="Barlow Condensed, Arial, sans-serif" font-size="9" letter-spacing="1.5" fill="currentColor" stroke="none">941 — Q1–Q4</text>
-            <text x="82" y="283" font-family="Barlow Condensed, Arial, sans-serif" font-size="9" letter-spacing="1.5" fill="currentColor" stroke="none">GL LEDGER</text>
-            <!-- open audit file (center) -->
-            <path d="M176 258 L262 250 L262 322 L176 330 Z"/>
-            <path d="M262 250 L348 258 L348 330 L262 322 Z"/>
-            <path d="M186 270 L252 263 M186 282 L252 275 M186 294 L252 287 M186 306 L252 299" stroke-width="1" opacity=".6"/>
-            <path d="M272 263 L338 270 M272 275 L338 282 M272 287 L338 294" stroke-width="1" opacity=".6"/>
-            <path d="M272 299 L306 303" stroke-width="1" opacity=".6"/>
-            <!-- calculator -->
-            <g>
-              <rect x="180" y="176" width="58" height="58"/>
-              <rect x="186" y="182" width="46" height="12" stroke-width="1"/>
-              <g stroke-width="1" opacity=".7">
-                <rect x="186" y="200" width="10" height="8"/><rect x="204" y="200" width="10" height="8"/><rect x="222" y="200" width="10" height="8"/>
-                <rect x="186" y="214" width="10" height="8"/><rect x="204" y="214" width="10" height="8"/><rect x="222" y="214" width="10" height="8"/>
-              </g>
-            </g>
-            <!-- coffee -->
-            <g stroke-width="1.2">
-              <path d="M296 296 L332 296 L328 326 L300 326 Z"/>
-              <path d="M332 300 Q344 304 332 316"/>
-              <path d="M308 288 Q312 282 308 276 M320 288 Q324 282 320 276" stroke-width="1" opacity=".6"/>
-            </g>
-            <!-- caption -->
-            <text x="200" y="478" text-anchor="middle" font-family="Barlow Condensed, Arial, sans-serif" font-size="11" letter-spacing="2.5" fill="currentColor" stroke="none">THE RECORDS SIDE OF RISK</text>
-          </svg>
-          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- values — full-bleed dark band -->
-  <section class="ac-field-section on-dark">
-    <div class="about-wrap about-values">
-      <p class="ac-eyebrow">Four ideas shape every file we touch</p>
-      <div class="about-values-grid">
-        <div class="about-value">
-          <div class="about-value-name">Integrity</div>
-          <p>We tell the truth about what we find, whether or not it is the answer anyone wanted.</p>
-        </div>
-        <div class="about-value">
-          <div class="about-value-name">Quality</div>
-          <p>We take the time to get it right the first time, because a reopened file costs everyone more.</p>
-        </div>
-        <div class="about-value">
-          <div class="about-value-name">Transparency</div>
-          <p>We explain what we are doing in plain language, including the parts that are not good news.</p>
-        </div>
-        <div class="about-value">
-          <div class="about-value-name">Service</div>
-          <p>We respond quickly and treat every client and insured with respect.</p>
-        </div>
+      <p class="ac-lead">Atlas Crest LLC is a Southwest Florida insurance services firm built around carrier field inspections and commercial premium audits — delivering verified underwriting evidence and reconciled audit records under one point of contact.</p>
+    </div>
+    <div class="ac-panel-dark">
+      <div class="ac-panel-title">Firm Profile</div>
+      <div class="ac-kv">
+        <div class="ac-kv-row"><span class="ac-kv-key">Firm</span><span class="ac-kv-val">Atlas Crest LLC</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Headquarters</span><span class="ac-kv-val">Southwest Florida</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Practice Focus</span><span class="ac-kv-val">Commercial Loss Control, Property COPE &amp; WC/GL Premium Audits</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Clients Served</span><span class="ac-kv-val">Insurance Carriers, MGAs &amp; Inspection Vendor Networks</span></div>
+        <div class="ac-kv-row"><span class="ac-kv-key">Field Model</span><span class="ac-kv-val">Direct SWFL staff + vetted inspectors administered in-house</span></div>
       </div>
     </div>
-  </section>
-
-  <!-- how the firm runs -->
-  <div class="about-wrap">
-    <section class="about-runs">
-      <div>
-        <h2>How the firm runs</h2>
-        <p class="ac-lead">We run our own back office on software we built for it. Documents are read and filed within minutes of arriving, every open item carries a follow-up date, and nothing closes until the file is complete.</p>
-        <p class="ac-lead">The judgment calls stay with a person. Whether a certificate genuinely covers the work, how a class applies to an operation that does three things at once &mdash; those are decided by someone who has done the audit, not by a rule in a system.</p>
-      </div>
-      <div class="blueprint about-practice">
-        <div class="about-practice-head">What that means in practice</div>
-        <div class="ac-li"><span class="ac-plus">+</span>One point of contact for every file from intake to submission</div>
-        <div class="ac-li"><span class="ac-plus">+</span>Audit files returned complete, with source records reconciled</div>
-        <div class="ac-li"><span class="ac-plus">+</span>Weekday inspection dates scheduled promptly within SLA</div>
-        <div class="ac-li"><span class="ac-plus">+</span>Every report &amp; photo set QA-reviewed internally before upload</div>
-        <div class="ac-li"><span class="ac-plus">+</span>Every underwriting judgment call approved by a person</div>
-        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      </div>
-    </section>
-
-    <!-- closing CTA -->
-    <section class="about-cta">
-      <div>
-        <h2>Tell us what needs handling.</h2>
-        <p class="ac-lead">A carrier inspection program, a block of commercial premium audits, or Southwest Florida field territory you need covered.</p>
-      </div>
-      <div class="about-cta-actions">
-        <a class="btn btn-secondary" href="/coverage.html">Coverage</a>
-        <a class="btn btn-primary" href="/contact.html">Contact us</a>
-      </div>
-    </section>
   </div>
+</section>
+
+<section class="ac-band ac-band-white">
+  <div class="ac-wrap ac-grid-2">
+    <div class="ac-prose">
+      <h2>Built around the records side of risk.</h2>
+      <p>Atlas Crest LLC spends every day in physical risks, underwriting documentation, payroll ledgers, and class codes — the factual record that determines whether a commercial policy is underwritten and rated accurately.</p>
+      <p>For carriers, MGAs, and vendor networks, we deliver commercial loss control surveys, property COPE inspections, and workers' compensation and general liability premium audits — directly across Southwest Florida, remotely nationwide for virtual audits, and through vetted independent inspectors administered in-house.</p>
+      <p>Every file carries one point of contact from intake through carrier upload, and every report passes our internal QA review before leaving our desk.</p>
+    </div>
+    <div class="ac-panel ac-panel-navy">
+      <div class="ac-panel-title">What That Means In Practice</div>
+      <ul class="ac-list">
+        <li><span class="ac-list-bullet"></span><span>One point of contact for every file from order intake to final delivery</span></li>
+        <li><span class="ac-list-bullet"></span><span>Audit files returned complete with source payroll, tax, and COI records reconciled</span></li>
+        <li><span class="ac-list-bullet"></span><span>Weekday inspection appointments coordinated promptly within carrier SLAs</span></li>
+        <li><span class="ac-list-bullet"></span><span>Every report, sketch, and photo set QA-reviewed internally before upload</span></li>
+        <li><span class="ac-list-bullet"></span><span>Every underwriting and audit judgment call reviewed and approved by a practitioner</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ac-band ac-band-dark on-dark">
+  <div class="ac-wrap">
+    <p class="ac-eyebrow">Four Operating Principles</p>
+    <div class="ac-steps" style="margin-top:20px">
+      <div class="ac-step">
+        <div class="ac-step-num">01</div>
+        <h3>Integrity</h3>
+        <p>We report accurately what we observe and reconcile, whether or not it is the easiest answer.</p>
+      </div>
+      <div class="ac-step">
+        <div class="ac-step-num">02</div>
+        <h3>Quality</h3>
+        <p>We take the time to get the documentation right the first time, because a reopened file costs everyone more.</p>
+      </div>
+      <div class="ac-step">
+        <div class="ac-step-num">03</div>
+        <h3>Transparency</h3>
+        <p>We explain scope, findings, and audit variances in clear plain language — including difficult news.</p>
+      </div>
+      <div class="ac-step">
+        <div class="ac-step-num">04</div>
+        <h3>Service</h3>
+        <p>We respond promptly, communicate clearly, and treat every carrier contact and policyholder with respect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ac-band ac-band-canvas">
+  <div class="ac-wrap ac-grid-2" style="align-items:center">
+    <div>
+      <p class="ac-eyebrow">Operations</p>
+      <h2 style="font-size:clamp(28px,3vw,36px);margin-bottom:14px">Disciplined internal systems, human underwriting judgment.</h2>
+      <p class="ac-lead">We run our operations on purpose-built internal software so documents are filed immediately, every open file carries an explicit follow-up date, and nothing submits until required evidence is verified. Judgment calls — coverage adequacy, class splits, hazard severity — always stay with an experienced person.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+      <a class="btn btn-secondary" href="/coverage.html">Coverage &amp; capacity</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
 <footer class="ac-footer">
   <div class="ac-footer-grid">
     <div>
-      <div class="ac-footer-mark"><img src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC"></div>
-      <div class="ac-footer-brand">ATLAS CREST LLC</div>
-      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and premium audits for carriers and MGAs. Based in Southwest Florida &mdash; one point of contact for every file.</p>
+      <img class="ac-footer-logo" src="/assets/atlas-crest-lockup.png" alt="Atlas Crest LLC">
+      <p class="ac-footer-blurb">Commercial loss control inspections, property COPE surveys, and workers' compensation and general liability premium audits for insurance carriers, MGAs, and vendor networks. Headquartered in Southwest Florida with one point of contact for every file.</p>
     </div>
     <div class="ac-footer-col">
-      <div class="ac-footer-head">Carrier Services</div>
-      <a href="/field-services.html#loss-control">Loss control surveys</a>
-      <a href="/field-services.html#property">Commercial property &amp; COPE</a>
-      <a href="/field-services.html#audits">Premium audits (WC &amp; GL)</a>
+      <div class="ac-footer-head">Services</div>
+      <a href="/inspection-services.html">Inspection Services</a>
+      <a href="/inspection-services.html#cope">Property &amp; COPE Surveys</a>
+      <a href="/premium-audits.html">Premium Audits (WC &amp; GL)</a>
+      <a href="/field-services.html">Practice Overview</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Coverage &amp; Network</div>
-      <a href="/coverage.html">Coverage &amp; capacity</a>
-      <a href="/network.html">Field inspector network</a>
-      <a href="/careers.html">Careers &amp; open roles</a>
-      <a href="/apply.html">Apply now</a>
+      <a href="/coverage.html">Coverage &amp; Capacity</a>
+      <a href="/network.html">Field Inspector Network</a>
+      <a href="/careers.html">Careers &amp; Open Roles</a>
+      <a href="/apply.html">Apply Now</a>
+      <a href="/verify">Verify an Inspector</a>
     </div>
     <div class="ac-footer-col">
       <div class="ac-footer-head">Firm</div>
       <a href="/about.html">About Atlas Crest</a>
       <a href="/contact.html">Contact</a>
+      <a href="tel:+18634446700">(863) 444-6700</a>
+      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
+      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Atlas Command Login</a>
       <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
-      <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Portal Login</a>
     </div>
   </div>
-  <div class="ac-footer-legal">
-    <span>Atlas Crest LLC &middot; Southwest Florida</span>
-    <div class="ac-footer-legal-links">
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html#cookies">Cookies</a>
-      <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
-      <span>&copy; 2026 Atlas Crest LLC</span>
+  <div class="ac-footer-bar">
+    <div class="ac-footer-legal">
+      <span>Atlas Crest LLC &middot; Southwest Florida</span>
+      <div class="ac-footer-legal-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/privacy.html#cookies">Cookies</a>
+        <span>&copy; 2026 Atlas Crest LLC</span>
+      </div>
     </div>
   </div>
 </footer>
