@@ -85,22 +85,43 @@
     }
 
     var queue = (sources || []).filter(Boolean);
+    function mountImg(imgSrc, isBlobUrl) {
+      while (photoBox.firstChild) photoBox.removeChild(photoBox.firstChild);
+      var img = document.createElement("img");
+      img.alt = "Photo of " + name;
+      img.addEventListener("error", function () {
+        if (isBlobUrl) { try { URL.revokeObjectURL(imgSrc); } catch (e) {} }
+        tryNext();
+      });
+      img.addEventListener("load", function () {
+        photoBox.classList.add("has-photo");
+        if (onHasPhoto) onHasPhoto();
+      });
+      img.src = imgSrc;
+      photoBox.appendChild(img);
+    }
+
     function tryNext() {
       if (!queue.length) {
         useInitials();
         return;
       }
       var src = queue.shift();
-      while (photoBox.firstChild) photoBox.removeChild(photoBox.firstChild);
-      var img = document.createElement("img");
-      img.alt = "Photo of " + name;
-      img.addEventListener("error", tryNext);
-      img.addEventListener("load", function () {
-        photoBox.classList.add("has-photo");
-        if (onHasPhoto) onHasPhoto();
-      });
-      img.src = src;
-      photoBox.appendChild(img);
+      // Fetch cross-origin Command badge photo via connect-src and display as blob: URL
+      // so Cloudflare's strict img-src 'self' data: blob: CSP stays 100% intact with zero violations.
+      if (/^https:\/\/command\.atlascrestllc\.com\/api\/public\/verify-badge-photo\?/.test(src)) {
+        fetch(src, { cache: "no-store", credentials: "omit" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("photo " + r.status);
+            return r.blob();
+          })
+          .then(function (blob) {
+            mountImg(URL.createObjectURL(blob), true);
+          })
+          .catch(tryNext);
+        return;
+      }
+      mountImg(src, false);
     }
     tryNext();
   }
