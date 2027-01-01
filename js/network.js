@@ -44,22 +44,9 @@
       }, 6000);
     }
 
-    // Office form only: if the intake cannot take it, send it to the office mailbox instead.
+    // Never route applicant PII or resumes to third-party form relays (e.g. formsubmit.co)
     function submitFallback(button) {
-      var fallback = form.getAttribute('data-fallback');
-      if (!fallback) return submitNative(button);
-      setButton(button, true, 'Sending your application...');
-      form.action = fallback;
-      [['_subject', 'Office assistant application — atlascrestllc.com'],
-       ['_next', 'https://atlascrestllc.com/applied.html'],
-       ['_captcha', 'false']].forEach(function (pair) {
-        var hidden = document.createElement('input');
-        hidden.type = 'hidden'; hidden.name = pair[0]; hidden.value = pair[1];
-        form.appendChild(hidden);
-      });
-      var file = form.querySelector('input[type="file"][name="resume"]');
-      if (file) file.name = 'attachment';
-      window.HTMLFormElement.prototype.submit.call(form);
+      return submitNative(button);
     }
 
     form.addEventListener('submit', function (event) {
