@@ -1,12 +1,14 @@
-/* Atlas Crest LLC — inspector badge check for /verify.
-   Badge QR codes point at https://atlascrestllc.com/verify?id=AC-1001. This reads the id,
-   looks it up in /assets/inspectors/badges.json and un-hides one [data-state] card in
-   verify.html. Nothing is stored and nothing is sent anywhere else.
-   Add, change or deactivate an inspector in badges.json (see README). */
+/* Atlas Crest LLC — live inspector badge check for /verify.
+   Badge QR codes point at https://atlascrestllc.com/verify?id=AC-1001.
+   Checks Atlas Command's live public badge registry first (reflecting instant admin
+   activate/deactivate and auto-generated badges), with static fallback to
+   /assets/inspectors/badges.json if unreachable. Displays ONLY name, photo,
+   active/inactive status, and office line (863) 633-1078 — zero other PII. */
 
 (function () {
   "use strict";
 
+  var LIVE_VERIFY_URL = "https://command.atlascrestllc.com/api/public/verify-badge";
   var ROSTER_URL = "/assets/inspectors/badges.json";
   var PHOTO_DIR = "/assets/inspectors/";
 
@@ -39,19 +41,21 @@
 
   function note(text) {
     var el = root.querySelector('[data-slot="note"]');
+    if (!el) return;
     el.textContent = text;
     el.hidden = !text;
   }
 
   function initials(name) {
-    var parts = name.trim().split(/\s+/);
+    var parts = String(name || "AC").trim().split(/\s+/);
     var first = parts[0] ? parts[0].charAt(0) : "";
     var last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : "";
-    return (first + last).toUpperCase();
+    return (first + last).toUpperCase() || "AC";
   }
 
   /* The live clock shows the check just happened on this phone, not in a screenshot. */
   function startClock(el) {
+    if (!el) return;
     var fmt;
     try {
       fmt = new Intl.DateTimeFormat(undefined, {
@@ -69,6 +73,52 @@
     window.setInterval(tick, 1000);
   }
 
+  function renderPhoto(photoBox, name, sources, onHasPhoto, onNoPhoto) {
+    if (!photoBox) return;
+    function useInitials() {
+      while (photoBox.firstChild) photoBox.removeChild(photoBox.firstChild);
+      photoBox.classList.remove("has-photo");
+      var mono = document.createElement("span");
+      mono.textContent = initials(name);
+      photoBox.appendChild(mono);
+      if (onNoPhoto) onNoPhoto();
+    }
+
+    var queue = (sources || []).filter(Boolean);
+    function tryNext() {
+      if (!queue.length) {
+        useInitials();
+        return;
+      }
+      var src = queue.shift();
+      while (photoBox.firstChild) photoBox.removeChild(photoBox.firstChild);
+      var img = document.createElement("img");
+      img.alt = "Photo of " + name;
+      img.addEventListener("error", tryNext);
+      img.addEventListener("load", function () {
+        photoBox.classList.add("has-photo");
+        if (onHasPhoto) onHasPhoto();
+      });
+      img.src = src;
+      photoBox.appendChild(img);
+    }
+    tryNext();
+  }
+
+  function buildPhotoSources(person, id) {
+    var sources = [];
+    if (person && typeof person.photo_url === "string" && /^https:\/\/command\.atlascrestllc\.com\/api\/public\/verify-badge-photo\?/.test(person.photo_url)) {
+      sources.push(person.photo_url);
+    }
+    var localPhoto = String((person && person.photo) || "");
+    if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(localPhoto)) {
+      sources.push(PHOTO_DIR + localPhoto);
+    } else if (/^AC-[A-Z0-9]+$/.test(id)) {
+      sources.push(PHOTO_DIR + id + ".jpg");
+    }
+    return sources;
+  }
+
   function showActive(person, id) {
     var el = card("active");
     var name = String(person.name || "").trim();
@@ -76,33 +126,72 @@
     fill(el, "role", String(person.role || "Field Inspector"));
     fill(el, "badge", id);
 
-    /* Headshot when the roster has one, so the insured can match the face at the door.
-       Initials only if there is no photo or it fails to load. */
-    var photoBox = el.querySelector('[data-slot="photo"]');
-    function useInitials() {
-      while (photoBox.firstChild) photoBox.removeChild(photoBox.firstChild);
-      photoBox.classList.remove("has-photo");
-      var mono = document.createElement("span");
-      mono.textContent = initials(name);
-      photoBox.appendChild(mono);
-      note("Make sure this name matches the name on the badge. You can ask to see a photo ID.");
-    }
-
-    var photo = String(person.photo || "");
-    if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(photo)) {
-      var img = document.createElement("img");
-      img.alt = "Photo of " + name;
-      img.addEventListener("error", useInitials);
-      img.src = PHOTO_DIR + photo;
-      photoBox.appendChild(img);
-      photoBox.classList.add("has-photo");
-      note("Make sure the photo and name match the person in front of you. You can also ask to see a photo ID.");
-    } else {
-      useInitials();
-    }
+    renderPhoto(
+      el.querySelector('[data-slot="photo"]'),
+      name,
+      buildPhotoSources(person, id),
+      function () {
+        note("Make sure the photo and name match the person in front of you. You can also ask to see a photo ID.");
+      },
+      function () {
+        note("Make sure this name matches the name on the badge. You can ask to see a photo ID.");
+      }
+    );
 
     startClock(el.querySelector('[data-slot="clock"]'));
     show("active", name + " · Active inspector");
+  }
+
+  function showInactive(person, id) {
+    var el = card("inactive");
+    fill(el, "badge", id);
+    var name = String((person && person.name) || "").trim();
+    var personWrap = el.querySelector('[data-slot="inactive-person"]');
+    if (personWrap && name) {
+      personWrap.hidden = false;
+      fill(el, "name", name);
+      fill(el, "role", String((person && person.role) || "Field Inspector"));
+      renderPhoto(
+        el.querySelector('[data-slot="photo"]'),
+        name,
+        buildPhotoSources(person, id)
+      );
+    } else if (personWrap) {
+      personWrap.hidden = true;
+    }
+    note("");
+    show("inactive", "Badge not active");
+  }
+
+  function handleLookupResult(person, id, raw) {
+    if (!person) {
+      var miss = card("notfound");
+      fill(miss, "badge", id);
+      var inp = miss.querySelector('[data-slot="input"]');
+      if (inp) inp.value = raw;
+      note("");
+      show("notfound", "Badge not found");
+    } else if (person.status !== "active") {
+      showInactive(person, id);
+    } else {
+      showActive(person, id);
+    }
+  }
+
+  function lookupStaticRoster(id, raw) {
+    return fetch(ROSTER_URL + "?t=" + Date.now(), { cache: "no-store", credentials: "omit" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("roster " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var badges = (data && data.badges) || [];
+        var person = null;
+        for (var i = 0; i < badges.length; i++) {
+          if (normalize(badges[i].badge) === id) { person = badges[i]; break; }
+        }
+        handleLookupResult(person, id, raw);
+      });
   }
 
   var params = new URLSearchParams(window.location.search);
@@ -114,31 +203,33 @@
     return;
   }
 
-  fetch(ROSTER_URL + "?t=" + Date.now(), { cache: "no-store", credentials: "omit" })
+  fetch(LIVE_VERIFY_URL + "?id=" + encodeURIComponent(id) + "&t=" + Date.now(), {
+    cache: "no-store",
+    credentials: "omit"
+  })
     .then(function (res) {
-      if (!res.ok) throw new Error("roster " + res.status);
+      if (!res.ok) throw new Error("live " + res.status);
       return res.json();
     })
     .then(function (data) {
-      var badges = (data && data.badges) || [];
-      var person = null;
-      for (var i = 0; i < badges.length; i++) {
-        if (normalize(badges[i].badge) === id) { person = badges[i]; break; }
-      }
-      if (!person) {
-        var miss = card("notfound");
-        fill(miss, "badge", id);
-        miss.querySelector('[data-slot="input"]').value = raw;
-        show("notfound", "Badge not found");
-      } else if (person.status !== "active") {
-        fill(card("inactive"), "badge", id);
-        show("inactive", "Badge not active");
+      if (!data || data.ok !== true) throw new Error("live invalid");
+      if (data.found) {
+        handleLookupResult({
+          badge: data.badge_id || id,
+          name: data.name || "",
+          role: data.role || "Field Inspector",
+          status: data.status === "active" ? "active" : "inactive",
+          photo_url: data.photo_url || ""
+        }, id, raw);
       } else {
-        showActive(person, id);
+        return lookupStaticRoster(id, raw);
       }
     })
     .catch(function () {
-      card("error").querySelector('[data-slot="retry"]').href = window.location.href;
-      show("error", "Can't check right now");
+      return lookupStaticRoster(id, raw).catch(function () {
+        var retry = card("error").querySelector('[data-slot="retry"]');
+        if (retry) retry.href = window.location.href;
+        show("error", "Can't check right now");
+      });
     });
 })();

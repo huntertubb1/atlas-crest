@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; form-action 'self' https://formsubmit.co https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://command.atlascrestllc.com; connect-src 'self' https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; form-action 'self' https://formsubmit.co https://command.atlascrestllc.com https://jsopgxyzlkpzgeptxoms.supabase.co; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verify an Inspector — Atlas Crest LLC</title>
 <meta name="description" content="Check that the person wearing an Atlas Crest badge is an active inspector, and see what happens during an insurance property inspection.">
@@ -71,7 +71,7 @@
   <div class="ac-wrap">
     <div class="vf-inner" data-verify aria-live="polite">
       <p class="ac-eyebrow" style="text-align:center;margin-bottom:0">Inspector Verification</p>
-      <p style="margin:0;text-align:center;font-size:14px;color:var(--ac-dark-muted)">Atlas Crest office line: <a href="tel:+18634446700" style="color:#FFFFFF">(863) 444-6700</a></p>
+      <p style="margin:0;text-align:center;font-size:14px;color:var(--ac-dark-muted)">Atlas Crest office line: <a href="tel:+18636331078" style="color:#FFFFFF">(863) 633-1078</a> (calls only, no texting)</p>
 
       <div class="vf-card" data-state="checking">
         <p class="vf-status">Checking</p>
@@ -81,7 +81,7 @@
       <noscript>
         <div class="vf-card">
           <h1>This check needs JavaScript.</h1>
-          <p>Turn JavaScript on and reload, or call Atlas Crest at <a href="tel:+18634446700">(863) 444-6700</a> and we will confirm the inspector by phone.</p>
+          <p>Turn JavaScript on and reload, or call Atlas Crest at <a href="tel:+18636331078">(863) 633-1078</a> (calls only, no texting) and we will confirm the inspector by phone.</p>
         </div>
       </noscript>
 
@@ -100,14 +100,22 @@
           <div><dt>Status</dt><dd>Authorized to inspect properties for Atlas Crest</dd></div>
           <div><dt>Checked</dt><dd><span class="vf-live" aria-hidden="true"></span><span data-slot="clock"></span></dd></div>
         </dl>
-        <a class="btn btn-primary btn-block" href="tel:+18634446700">Call to confirm &middot; (863) 444-6700</a>
+        <a class="btn btn-primary btn-block" href="tel:+18636331078">Call to confirm &middot; (863) 633-1078 (calls only, no texting)</a>
       </div>
 
       <div class="vf-card vf-card-bad" data-state="inactive" hidden>
         <p class="vf-status vf-status-bad"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>Not active</p>
         <h1>Badge <span data-slot="badge"></span> is not active.</h1>
+        <div class="vf-person" data-slot="inactive-person" hidden>
+          <div class="vf-photo" data-slot="photo"></div>
+          <div>
+            <p class="vf-name" data-slot="name" style="margin:0;font-size:22px"></p>
+            <p class="vf-role" data-slot="role"></p>
+            <p class="vf-org">Atlas Crest LLC</p>
+          </div>
+        </div>
         <p>The person with this badge is not currently authorized to inspect for Atlas Crest. Please do not grant access to the property.</p>
-        <a class="btn btn-primary btn-block" href="tel:+18634446700">Call Atlas Crest &middot; (863) 444-6700</a>
+        <a class="btn btn-primary btn-block" href="tel:+18636331078">Call Atlas Crest &middot; (863) 633-1078 (calls only, no texting)</a>
         <p class="ac-form-help">If you ever feel unsafe, call 911.</p>
       </div>
 
@@ -122,7 +130,7 @@
             <button class="btn btn-primary" type="submit">Check</button>
           </div>
         </form>
-        <a class="btn btn-secondary btn-block" href="tel:+18634446700">Call Atlas Crest &middot; (863) 444-6700</a>
+        <a class="btn btn-secondary btn-block" href="tel:+18636331078">Call Atlas Crest &middot; (863) 633-1078 (calls only, no texting)</a>
       </div>
 
       <div class="vf-card" data-state="lookup" hidden>
@@ -142,7 +150,7 @@
         <h1>We could not reach our records.</h1>
         <p>This usually means a weak signal. Try again, or call us and we will confirm the inspector by phone.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="tel:+18634446700">Call &middot; (863) 444-6700</a>
+          <a class="btn btn-primary" href="tel:+18636331078">Call &middot; (863) 633-1078 (calls only, no texting)</a>
           <a class="btn btn-secondary" href="/verify" data-slot="retry">Try again</a>
         </div>
       </div>
@@ -190,7 +198,7 @@
       <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Sell you anything</strong> or recommend a contractor.</span></li>
       <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span><strong>Decide your coverage or premium.</strong> Only your insurance company does that.</span></li>
     </ul>
-    <p style="font-size:15px">If someone wearing an Atlas Crest badge does any of these, call us immediately at <a href="tel:+18634446700">(863) 444-6700</a>.</p>
+    <p style="font-size:15px">If someone wearing an Atlas Crest badge does any of these, call us immediately at <a href="tel:+18636331078">(863) 633-1078</a> (calls only, no texting).</p>
   </div>
 </section>
 
@@ -204,7 +212,7 @@
         <h3 style="font-size:24px;margin-bottom:10px">About this visit or the inspector</h3>
         <p style="font-size:14.5px;color:var(--ac-dark-muted);margin-bottom:18px">Call or email Atlas Crest directly. We confirm who we dispatched and assist with scheduling.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="tel:+18634446700">(863) 444-6700</a>
+          <a class="btn btn-primary" href="tel:+18636331078">(863) 633-1078 (calls only, no texting)</a>
           <a class="btn btn-secondary" href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
         </div>
       </div>
@@ -235,7 +243,7 @@
       <div class="ac-panel">
         <div class="ac-panel-title">03 &middot; Direct Line</div>
         <h3 style="font-size:22px;margin-bottom:8px">Call if unsure</h3>
-        <p style="font-size:14px;color:var(--ac-ink-subtle)">Call <a href="tel:+18634446700">(863) 444-6700</a> before granting access. If you ever feel unsafe, call 911.</p>
+        <p style="font-size:14px;color:var(--ac-ink-subtle)">Call <a href="tel:+18636331078">(863) 633-1078</a> (calls only, no texting) before granting access. If you ever feel unsafe, call 911.</p>
       </div>
     </div>
   </div>
@@ -268,7 +276,7 @@
       <div class="ac-footer-head">Firm</div>
       <a href="/about.html">About Atlas Crest</a>
       <a href="/contact.html">Contact</a>
-      <a href="tel:+18634446700">(863) 444-6700</a>
+      <a href="tel:+18636331078">(863) 633-1078 (calls only, no texting)</a>
       <a href="mailto:office@atlascrestllc.com">office@atlascrestllc.com</a>
       <a href="https://command.atlascrestllc.com/" rel="noopener nofollow" target="_blank">Atlas Command Login</a>
       <a href="https://www.linkedin.com/company/atlas-crest-llc/" rel="noopener" target="_blank">LinkedIn</a>
