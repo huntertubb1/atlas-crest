@@ -49,9 +49,14 @@
       return submitNative(button);
     }
 
+    window.addEventListener('pageshow', function (ev) {
+      if (ev && ev.persisted) reset(form.querySelector('button[type="submit"]'));
+    });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var button = form.querySelector('button[type="submit"]');
+      if (button && button.disabled) return;
       errorEl.hidden = true;
 
       var problem = resumeProblem(form);

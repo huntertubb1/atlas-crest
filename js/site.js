@@ -41,7 +41,7 @@
         panel.hidden = panel.getAttribute("data-track-panel") !== chosen;
       });
       if (scroll) {
-        var target = document.getElementById(chosen);
+        var target = (scroll === true ? null : document.getElementById(scroll)) || document.getElementById(chosen);
         if (target && typeof target.scrollIntoView === "function") {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -54,7 +54,9 @@
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, "", "#" + key);
         }
-        activateTrack(key, btn.hasAttribute("data-track-scroll"));
+        var href = btn.getAttribute("href") || "";
+        var scrollTarget = btn.hasAttribute("data-track-scroll") ? (href.indexOf("#") === 0 ? href.slice(1) : true) : false;
+        activateTrack(key, scrollTarget);
       });
     });
     function syncFromHash() {
