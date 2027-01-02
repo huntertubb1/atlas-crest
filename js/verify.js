@@ -15,11 +15,18 @@
   var root = document.querySelector("[data-verify]");
   if (!root) return;
 
-  /* "ac 1001", "AC1001", "1001" and "AC-1001" are all badge AC-1001. */
+  /* Valid codes: "1001", "ac 1001", "AC1001", "AC-1001" -> "AC-1001"; sandbox "AC-TEST1234" -> "AC-TEST1234".
+     Malformed or made-up strings return "" so bad codes fail closed without mangling or hitting the API. */
   function normalize(raw) {
     var s = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (s.indexOf("AC") === 0) s = s.slice(2);
-    return s ? "AC-" + s : "";
+    if (!/^(?:\d{3,6}|TEST\d{3,6})$/.test(s)) return "";
+    return "AC-" + s;
+  }
+
+  function sanitizeDisplayCode(raw) {
+    var cleaned = String(raw || "").replace(/[<>"'`\r\n\t]/g, "").trim().slice(0, 24);
+    return cleaned || "entered";
   }
 
   function card(state) {
@@ -53,21 +60,23 @@
     return (first + last).toUpperCase() || "AC";
   }
 
-  /* The live clock shows the check just happened on this phone, not in a screenshot. */
+  /* The live Eastern clock shows the check just happened on this phone, not in a screenshot. */
   function startClock(el) {
     if (!el) return;
     var fmt;
     try {
-      fmt = new Intl.DateTimeFormat(undefined, {
+      fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
         weekday: "short", month: "short", day: "numeric",
-        hour: "numeric", minute: "2-digit", second: "2-digit"
+        hour: "numeric", minute: "2-digit", second: "2-digit",
+        hour12: true
       });
     } catch (e) {
       fmt = null;
     }
     function tick() {
       var now = new Date();
-      el.textContent = fmt ? fmt.format(now) : now.toLocaleString();
+      el.textContent = (fmt ? fmt.format(now) : now.toLocaleString()) + " ET";
     }
     tick();
     window.setInterval(tick, 1000);
@@ -219,11 +228,18 @@
   }
 
   var params = new URLSearchParams(window.location.search);
+  var hasIdParam = params.has("id");
   var raw = (params.get("id") || "").slice(0, 24);
-  var id = normalize(raw);
+  var trimmedRaw = raw.trim();
+  var id = normalize(trimmedRaw);
+
+  if (!hasIdParam || !trimmedRaw) {
+    show("lookup", "Verify an Inspector");
+    return;
+  }
 
   if (!id) {
-    show("lookup", "Verify an Inspector");
+    handleLookupResult(null, sanitizeDisplayCode(trimmedRaw), trimmedRaw.replace(/[<>]/g, ""));
     return;
   }
 
