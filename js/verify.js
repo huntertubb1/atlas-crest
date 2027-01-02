@@ -89,6 +89,9 @@
       while (photoBox.firstChild) photoBox.removeChild(photoBox.firstChild);
       var img = document.createElement("img");
       img.alt = "Photo of " + name;
+      img.width = 112;
+      img.height = 136;
+      img.decoding = "async";
       img.addEventListener("error", function () {
         if (isBlobUrl) { try { URL.revokeObjectURL(imgSrc); } catch (e) {} }
         tryNext();

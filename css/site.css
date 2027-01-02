@@ -1240,6 +1240,8 @@ textarea.input { min-height: 108px; resize: vertical; line-height: 1.5; }
 
 /* ── Verify Inspector Badge Component ──────────────────────────────────── */
 .vf-inner { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+.vf-inner { min-height: 440px; }
+.vf-card[data-state="checking"] { min-height: 360px; justify-content: center; }
 .vf-card {
   background: var(--ac-surface);
   color: var(--ac-text);

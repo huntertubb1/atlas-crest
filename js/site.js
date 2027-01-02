@@ -5,6 +5,11 @@
 (function () {
   "use strict";
 
+  /* activate non-blocking web fonts (CSP-safe: zero inline onload handlers) */
+  document.querySelectorAll('link[data-async-fonts]').forEach(function (lnk) {
+    lnk.media = "all";
+  });
+
   /* mobile nav drawer */
   var burger = document.querySelector(".ac-burger");
   if (burger) {
@@ -24,7 +29,13 @@
       trackBtns.forEach(function (btn) {
         var on = btn.getAttribute("data-track-btn") === chosen;
         btn.classList.toggle("is-active", on);
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (btn.tagName === "BUTTON") {
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        } else {
+          btn.removeAttribute("aria-pressed");
+          if (on) btn.setAttribute("aria-current", "true");
+          else btn.removeAttribute("aria-current");
+        }
       });
       trackPanels.forEach(function (panel) {
         panel.hidden = panel.getAttribute("data-track-panel") !== chosen;
